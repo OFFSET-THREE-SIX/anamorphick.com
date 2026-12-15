@@ -1,0 +1,19 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import SurveyCard from '../../../components/SurveyCard.astro';
+import { ui, t } from '../../../i18n/ui';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { surveys } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<SiteShell lang={lang} active="photography" title={L('Photography — The Vernaculars · ANAMORPHICK', '写真 — ヴァナキュラー · ANAMORPHICK')} description={L('Numbered photographic surveys of the American block.', 'アメリカの街区を記録する、番号付きの写真サーベイ。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.photography)}</p>
+    <h1 class="headline">The Vernaculars</h1>
+    <p class="lede">{L('Numbered surveys of ordinary places: one neighbourhood, one walk, a handful of frames. Every frame is available as a signed print.', '何気ない場所を記録する番号付きのサーベイ。ひとつの街、ひとつの散歩、数枚のフレーム。すべて署名入りプリントで購入できます。')}</p>
+  </section>
+  <section class="wrap section"><div class="survey-grid">{surveys.map((s) => <SurveyCard survey={s} lang={lang} />)}</div></section>
+</SiteShell>

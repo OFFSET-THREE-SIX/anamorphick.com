@@ -1,0 +1,21 @@
+---
+import Base from './Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Nav from '../components/Nav.astro';
+import MenuSearch from '../components/MenuSearch.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; title: string; description: string; image?: string; screening?: boolean; active?: string; noindex?: boolean }
+const { lang, title, description, image, screening, active, noindex } = Astro.props;
+---
+<Base lang={lang} title={title} description={description} image={image} screening={screening} noindex={noindex}>
+  <a class="skip" href="#main">Skip to content</a>
+  <MenuSearch lang={lang} />
+  <CartDrawer lang={lang} />
+  <header><Masthead lang={lang} /></header>
+  <Nav lang={lang} active={active} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <script is:inline src="/scripts/anamorphick.js" defer></script>
+</Base>

@@ -1,0 +1,42 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ModHead from '../../../components/ModHead.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { ui, t, href } from '../../../i18n/ui';
+import { getLang } from '../../../i18n/paths';
+import { getProducts } from '../../../lib/shopify';
+import type { Product } from '../../../data/content';
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.flatMap((p) => [undefined, 'ja'].map((lang) => ({ params: { lang, handle: p.handle }, props: { product: p } })));
+}
+const { product: p } = Astro.props as { product: Product };
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const others = (await getProducts()).filter((x) => x.handle !== p.handle).slice(0, 3);
+const canBuy = p.available && !!p.variantId;
+---
+<SiteShell lang={lang} active="shop" title={`${t(lang, p.title)} · ${t(lang, ui.nav.shop)} · ANAMORPHICK`} description={t(lang, p.body)} image={p.image}>
+  <section class="wrap section product">
+    <div class:list={['product-media', { bw: p.bw }]}>
+      <div class="print-frame"><div class="print-mat"><img class="ph" src={p.image} alt={t(lang, p.title)} /></div></div>
+    </div>
+    <div class="product-body">
+      <p class="eyebrow"><a href={href(lang, '/shop')}>{t(lang, ui.nav.shop)}</a> · {t(lang, p.sub)}</p>
+      <h1 class="headline">{t(lang, p.title)}</h1>
+      <p class="product-price">{p.price}</p>
+      <p class="lede-sm">{t(lang, p.body)}</p>
+      <ul class="product-details">{p.details.map((d) => <li>{t(lang, d)}</li>)}</ul>
+      {canBuy
+        ? <button class="btn js-add" type="button" data-variant={p.variantId} data-title={t(lang, p.title)} data-price={p.price} data-image={p.image}>{t(lang, ui.addToCart)} <span aria-hidden="true">→</span></button>
+        : p.available
+          ? <><button class="btn" type="button" disabled>{t(lang, ui.addToCart)}</button><p class="small muted">{t(lang, ui.shopSoon)}</p></>
+          : <><button class="btn" type="button" disabled>{t(lang, ui.soldOut)}</button><p class="small muted"><a href="#dispatch" data-dispatch>{t(lang, ui.notifyMe)}</a></p></>}
+    </div>
+  </section>
+  <section class="wrap section">
+    <ModHead title={L('Also in the shop', 'その他の商品')} />
+    <div class="prints-grid">{others.map((o) => <ProductCard product={o} lang={lang} />)}</div>
+  </section>
+</SiteShell>

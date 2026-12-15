@@ -1,0 +1,26 @@
+---
+import { ui, t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; active?: string }
+const { lang, active } = Astro.props;
+const keys = ['studio', 'films', 'photography', 'shop', 'bench', 'journal', 'channels'] as const;
+const paths: Record<string, string> = { studio: '/studio', films: '/films', photography: '/photography', shop: '/shop', bench: '/bench', journal: '/journal', channels: '/channels' };
+---
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap inner">
+    <div class="grp">
+      <button class="iconbtn" id="menuBtn" aria-label={t(lang, ui.menu)} aria-controls="menu" aria-expanded="false"><img src="/assets/icon-menu.svg" width="22" height="22" alt="" /></button>
+    </div>
+    <div class="menu">
+      {keys.map((k, i) => (
+        <Fragment>
+          {i > 0 && <span class="sep"></span>}
+          <a href={href(lang, paths[k])} aria-current={active === k ? 'page' : undefined} class:list={[{ on: active === k }]}>{t(lang, ui.nav[k])}</a>
+        </Fragment>
+      ))}
+    </div>
+    <a class="stamp" href={href(lang, '/')}>An<span class="red">a</span>morphick</a>
+    <div class="grp">
+      <button class="iconbtn" id="searchBtn" aria-label={t(lang, ui.search)} aria-controls="search"><img src="/assets/icon-search.svg" width="20" height="20" alt="" /></button>
+    </div>
+  </div>
+</nav>

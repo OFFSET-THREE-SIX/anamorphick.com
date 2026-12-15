@@ -1,0 +1,39 @@
+---
+import { ui, t, href, altPath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items: [keyof typeof ui.nav, string, { en: string; ja: string }][] = [
+  ['studio', '/studio', { en: 'commissions & work', ja: '依頼・実績' }],
+  ['films', '/films', { en: '48-hour drops', ja: '48時間公開' }],
+  ['photography', '/photography', { en: 'the surveys', ja: 'サーベイ' }],
+  ['shop', '/shop', { en: 'prints & LUTs', ja: 'プリント・LUT' }],
+  ['bench', '/bench', { en: 'rentals & rooms', ja: 'レンタル・スタジオ' }],
+  ['journal', '/journal', { en: 'field notes', ja: '制作ノート' }],
+  ['channels', '/channels', { en: 'on YouTube', ja: 'YouTube' }],
+  ['about', '/about', { en: 'the studio', ja: 'スタジオについて' }],
+];
+---
+<div class="scrim" id="scrim"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label={t(lang, ui.menu)}>
+  <button class="close" id="menuClose">&#10005;&nbsp;&nbsp;{t(lang, ui.close)}</button>
+  <img class="menu-mark" src="/assets/mark-anamorphick.svg" width="40" height="40" alt="" />
+  <div class="mwm">An<span class="red">a</span>morphick</div>
+  <div class="msub">{t(lang, ui.tagline)}</div>
+  <nav>
+    {items.map(([k, p, sm]) => <a href={href(lang, p)}>{t(lang, ui.nav[k])} <span class="sm">— {t(lang, sm)}</span></a>)}
+  </nav>
+  <div class="menu-foot">
+    <a href={altPath(lang, Astro.url.pathname)}>{lang === 'en' ? '日本語' : 'English'}</a>
+    <a href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)}</a>
+  </div>
+</aside>
+
+<div class="search-overlay" id="search" role="dialog" aria-modal="true" aria-label={t(lang, ui.search)}>
+  <button class="sclose" id="searchClose">&#10005;&nbsp;&nbsp;{t(lang, ui.close)}</button>
+  <div class="swrap">
+    <label class="slabel" for="searchInput">{t(lang, ui.searchLabel)}</label>
+    <div class="sfield"><input type="search" id="searchInput" autocomplete="off" placeholder={t(lang, ui.searchPh)} /></div>
+    <div class="shint">{lang === 'en' ? 'Try:' : '例：'} <b>Mona Lisa</b> <b>Georgetown</b> <b>LUT</b> <b>Capitol Hill</b> <b>{lang === 'en' ? 'commission' : '依頼'}</b></div>
+    <ol class="sresults" id="searchResults" aria-live="polite"></ol>
+  </div>
+</div>

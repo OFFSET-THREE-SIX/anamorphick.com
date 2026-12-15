@@ -1,0 +1,60 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ModHead from '../../../components/ModHead.astro';
+import WorkCard from '../../../components/WorkCard.astro';
+import EnquiryForm from '../../../components/EnquiryForm.astro';
+import Cinema from '../../../components/Cinema.astro';
+import { ui, t } from '../../../i18n/ui';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { work, services } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const steps = [
+  [L('Call', 'ヒアリング'), L('Thirty minutes to hear what you need and who it is for. We reply with a one-page treatment and a fixed quote.', '30分で目的と届けたい相手を伺い、1枚の企画書と確定見積もりをお送りします。')],
+  [L('Shoot', '撮影'), L('Usually one or two days on location. Anamorphic glass, practical light, a small crew that doesn’t take over your space.', '通常1〜2日のロケ撮影。アナモルフィックレンズと実光、場所を占領しない少人数で。')],
+  [L('Cut & grade', '編集・グレーディング'), L('Edit, colour in the studio look, sound and titles. Two rounds of changes are included.', '編集、スタジオのルックでのカラー、音、タイトル。修正2回まで込み。')],
+  [L('Deliver', '納品'), L('Widescreen, vertical and stills from the same shoot, ready for web, social and screens.', '同じ撮影から横長・縦型・スチルを。Web、SNS、サイネージにそのまま使える形で。')],
+];
+---
+<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('Brand films, series and stills for brands, places and hospitality, shot on anamorphic glass in Washington, DC.', 'ブランド、街、ホスピタリティのためのフィルム、シリーズ、スチル。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.studio)}</p>
+    <h1 class="headline">{L('Work that looks like cinema', '映画のように見える仕事')}</h1>
+    <p class="lede">{L('We make films and photographs for brands, places and hospitality: a hotel bar at golden hour, a shop window in December, a neighbourhood that wants to be visited. One crew from the first call to the final file, in English or Japanese.', 'ブランド、街、ホスピタリティのために映像と写真をつくります。夕暮れのホテルのバー、12月のショーウィンドウ、訪れたくなる街。最初の打ち合わせから最終納品まで、一つのチームで。日本語・英語対応。')}</p>
+  </section>
+  <div class="wrap section tight"><Cinema src="/assets/frames/bar-christmas.jpg" alt="" slate={['ANAMORPHICK', L('Holiday Windows · sample', 'ホリデー・ウィンドウ · サンプル')]} /></div>
+
+  <section class="section wrap">
+    <ModHead title={L('Services', 'サービス')} />
+    <div class="svc-grid">
+      {services.map((s) => (
+        <div class="svc-card reveal"><span class="svc-no">{s.no}</span><h4>{t(lang, s.name)}</h4><p>{t(lang, s.body)}</p><span class="price">{t(lang, s.from)}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap" id="work">
+    <ModHead title={L('Selected work', '実績')} kicker={L('Studio series while client work clears for publication', 'クライアント案件は公開許可後に掲載')} />
+    <div class="work-grid">{work.map((w, i) => <WorkCard item={w} lang={lang} wide={i === 0} />)}</div>
+  </section>
+
+  <section class="section wrap">
+    <ModHead title={L('How it works', '進め方')} />
+    <ol class="steps">
+      {steps.map(([h, b], i) => <li class="reveal"><span class="step-no">0{i + 1}</span><h3>{h}</h3><p>{b}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="section wrap" id="enquire">
+    <ModHead title={t(lang, ui.commission)} kicker={L('Replies within two working days', '2営業日以内にご返信')} />
+    <div class="enquire-grid">
+      <div class="enquire-note">
+        <p>{L('Tell us what you are making, roughly when, and a budget range if you have one. A short answer is fine; we will ask the rest on a call.', '何をつくりたいか、だいたいの時期、もしあれば予算の目安を教えてください。短くて構いません。詳しくは打ち合わせで伺います。')}</p>
+        <p class="small">{L('Licensing a film or a single frame? Choose “Licensing” and name the piece.', '作品や写真のライセンスをご希望の場合は「ライセンス」を選び、作品名をお書きください。')}</p>
+      </div>
+      <EnquiryForm lang={lang} />
+    </div>
+  </section>
+</SiteShell>

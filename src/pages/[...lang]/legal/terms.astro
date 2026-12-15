@@ -1,0 +1,16 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { site } from '../../../data/content';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+---
+<SiteShell lang={lang} noindex title="Terms · ANAMORPHICK" description="Terms of sale and use.">
+  <section class="page-hero wrap narrow"><p class="eyebrow">Legal</p><h1 class="headline">Terms</h1><p class="lede">Draft placeholder. Final terms need legal review before launch.</p></section>
+  <section class="wrap narrow prose section tight">
+    <h2>Sales</h2><p>Physical goods and digital downloads are sold and fulfilled through Shopify checkout. Prints are made to order. Digital goods are licensed for personal and commercial use by the buyer and may not be resold or redistributed.</p>
+    <h2>Film rentals</h2><p>A rental gives one viewer 48 hours of streaming from first play. Rentals are processed by our rentals partner and are non-refundable once playback starts.</p>
+    <h2>Equipment rentals</h2><p>Rentals require photo ID and a refundable deposit. The renter is responsible for loss or damage during the rental period.</p>
+    <h2>Content</h2><p>All films, photographs and text © Offset LLC. Licensing enquiries: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</SiteShell>

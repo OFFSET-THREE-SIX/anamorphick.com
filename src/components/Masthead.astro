@@ -1,0 +1,22 @@
+---
+import { ui, t, href, altPath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other = altPath(lang, Astro.url.pathname);
+---
+<div class="wrap topbar">
+  <a class="util left" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)}</a>
+  <a class="masthead" href={href(lang, '/')} aria-label="ANAMORPHICK home">
+    <span class="wordmark">An<span class="a-dot">a</span>morphick</span>
+    <span class="tagline">{t(lang, ui.tagline)}</span>
+  </a>
+  <span class="util right">
+    <a class="lang-switch" href={other} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'}>{lang === 'en' ? '日本語' : 'English'}</a>
+    <span class="sep"></span>
+    <button type="button" id="themeBtn" class="theme-toggle linkbtn" data-dark={t(lang, ui.dark)} data-light={t(lang, ui.light)}>{t(lang, ui.dark)}</button>
+    <span class="sep"></span>
+    <a href="#dispatch" data-dispatch>{t(lang, ui.subscribe)}</a>
+    <span class="sep"></span>
+    <button type="button" class="linkbtn" id="cartBtn">{t(lang, ui.cart)} <span class="cart-count" data-cart-count>0</span></button>
+  </span>
+</div>

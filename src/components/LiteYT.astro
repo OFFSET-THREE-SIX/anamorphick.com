@@ -1,0 +1,9 @@
+---
+// Click-to-load YouTube embed: no third-party requests until the visitor presses play.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<button class="lite-yt" type="button" data-yt={id} aria-label={`Play: ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+  <span class="lite-play" aria-hidden="true"></span>
+</button>

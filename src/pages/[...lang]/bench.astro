@@ -1,0 +1,51 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import ModHead from '../../components/ModHead.astro';
+import Cinema from '../../components/Cinema.astro';
+import { ui, t } from '../../i18n/ui';
+import { langPaths, getLang } from '../../i18n/paths';
+import { gear, benchServices, site } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const rules = [
+  L('Photo ID and a card on file for the deposit, released on return.', '身分証と、返却時に解除されるデポジット用カード。'),
+  L('Pick-up and return at the studio in Washington, DC. Local delivery on request.', 'ワシントンDCのスタジオで受け渡し。近隣配送は要相談。'),
+  L('Film, batteries and a short walkthrough included with every camera.', 'すべてのカメラにフィルム、電池、簡単な説明付き。'),
+];
+---
+<SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Film cameras to rent, a darkroom and a studio room with north light in Washington, DC.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.bench)}</p>
+    <h1 class="headline">{L('Cameras, a darkroom & a quiet room', 'カメラ、暗室、静かな部屋')}</h1>
+    <p class="lede">{L('The studio keeps a small bench of cameras, a darkroom and a room with north light, and shares them with the people around it.', 'スタジオの小さな機材棚、暗室、北向きの光が入る部屋を、まわりの人たちと分かち合います。')}</p>
+  </section>
+  <div class="wrap section tight"><Cinema src="/assets/frames/frames-wall.jpg" alt="" ratio="2.39" /></div>
+
+  <section class="section wrap" id="gear">
+    <ModHead title={L('Camera rentals', 'カメラレンタル')} kicker={L('Rates and list are being confirmed', '料金・機材は確認中')} />
+    <div class="gear-grid">
+      {gear.map((g) => (
+        <div class="gear-card reveal">
+          <div class="ghead"><div><div class="gname">{g.name}</div><div class="gfmt">{t(lang, g.fmt)}</div></div><div class="gkind">{g.kind}</div></div>
+          <div class="raterow">
+            <div class="r"><span class="k">{L('Day', '1日')}</span><span class="v">{g.day}</span></div>
+            <div class="r"><span class="k">{L('Week', '1週間')}</span><span class="v">{g.week}</span></div>
+          </div>
+          <div class="gfoot"><span class="gdep"><b>{L('Deposit', 'デポジット')}</b> {g.dep}</span><a class="btn btn--ghost" href={`mailto:${site.benchEmail}?subject=${encodeURIComponent('Rental: ' + g.name)}`}>{L('Reserve', '予約')}</a></div>
+        </div>
+      ))}
+    </div>
+    <ul class="bench-rules">{rules.map((r) => <li>{r}</li>)}</ul>
+  </section>
+
+  <section class="section wrap" id="services">
+    <ModHead title={L('Darkroom & studio', '暗室・スタジオ')} />
+    <div class="svc-grid">
+      {benchServices.map((s) => (
+        <div class="svc-card reveal"><h4>{t(lang, s.name)}</h4><p>{t(lang, s.body)}</p><span class="price">{t(lang, s.price)}</span><a class="btn btn--ghost" href={s.book} rel="noopener">{t(lang, s.cta)} <span aria-hidden="true">→</span></a></div>
+      ))}
+    </div>
+  </section>
+</SiteShell>

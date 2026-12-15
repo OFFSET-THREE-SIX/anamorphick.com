@@ -1,0 +1,36 @@
+---
+import { ui, t, type Lang } from '../i18n/ui';
+import { site } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const e = ui.enquiry;
+const types = lang === 'ja'
+  ? ['ブランドフィルム', 'シリーズ・SNS', 'スチル・カラー', 'ライセンス', 'その他']
+  : ['Brand film', 'Series & social', 'Stills & colour', 'Licensing a film or frame', 'Something else'];
+const budgets = lang === 'ja'
+  ? ['未定', '$5,000未満', '$5,000〜15,000', '$15,000〜40,000', '$40,000以上']
+  : ['Not sure yet', 'Under $5k', '$5k–15k', '$15k–40k', '$40k+'];
+const err = lang === 'ja' ? `送信できませんでした。${site.email} まで直接ご連絡ください。` : `That didn’t send. Please email ${site.email} directly.`;
+---
+<form class="enquiry js-enquiry" action="/api/enquiry" method="post" data-msg-err={err}>
+  <div class="row2">
+    <label>{t(lang, e.name)}<input name="name" required autocomplete="name" /></label>
+    <label>{t(lang, e.email)}<input name="email" type="email" required autocomplete="email" /></label>
+  </div>
+  <div class="row2">
+    <label>{t(lang, e.company)}<input name="company" autocomplete="organization" /></label>
+    <label>{t(lang, e.type)}<select name="type">{types.map((x) => <option>{x}</option>)}</select></label>
+  </div>
+  <div class="row2">
+    <label>{t(lang, e.budget)}<select name="budget">{budgets.map((x) => <option>{x}</option>)}</select></label>
+    <label>{t(lang, e.date)}<input name="date" placeholder={lang === 'ja' ? '例：2027年3月' : 'e.g. March 2027'} /></label>
+  </div>
+  <label>{t(lang, e.brief)}<textarea name="brief" rows="6" required></textarea></label>
+  <input type="hidden" name="lang" value={lang} />
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="enq-actions">
+    <button class="btn" type="submit">{t(lang, e.send)} <span aria-hidden="true">→</span></button>
+    <a class="enq-mail" href={`mailto:${site.email}`}>{lang === 'ja' ? 'またはメールで：' : 'or email'} {site.email}</a>
+  </div>
+  <p class="ok" role="status" data-ok={t(lang, e.ok)}></p>
+</form>
