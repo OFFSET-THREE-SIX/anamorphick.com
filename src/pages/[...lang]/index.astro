@@ -1,4 +1,5 @@
 ---
+import OfferSlab from '../../components/OfferSlab.astro';
 import SiteShell from '../../layouts/SiteShell.astro';
 import Cinema from '../../components/Cinema.astro';
 import ModHead from '../../components/ModHead.astro';
@@ -11,7 +12,7 @@ import LiteYT from '../../components/LiteYT.astro';
 import Dispatch from '../../components/Dispatch.astro';
 import { ui, t, href } from '../../i18n/ui';
 import { langPaths, getLang, fmtDate } from '../../i18n/paths';
-import { films, work, services, surveys, posts, channels } from '../../data/content';
+import { films, work, surveys, posts, channels } from '../../data/content';
 import { getProducts } from '../../lib/shopify';
 
 export const getStaticPaths = langPaths;
@@ -46,15 +47,11 @@ const offset = channels[0];
     <div class="studio-intro">
       <h2 class="statement">{L('Films, photographs and campaigns, shot through anamorphic glass and finished in a Technicolor grade.', 'アナモルフィックレンズで撮り、テクニカラーのグレードで仕上げる。映画、写真、そして広告。')}</h2>
       <div>
-        <p class="lede-sm">{L('ANAMORPHICK is a small studio in Washington, DC working for brands, places and hospitality in the US and Japan. One crew from concept to delivery, with the same camera, lenses and look you see on this site.', 'ANAMORPHICKはワシントンDCの小さなスタジオです。米国と日本のブランド、街、ホスピタリティのために、企画から納品まで一つのチームで。このサイトと同じカメラ、レンズ、ルックで制作します。')}</p>
+        <p class="lede-sm">{L('ANAMORPHICK is a small studio in Washington, DC working for brands, places and hospitality in the US and Japan. One flat fee, one fifteen-day sprint from shoot to delivery, with the same camera, lenses and look you see on this site.', 'ANAMORPHICKはワシントンDCの小さなスタジオです。米国と日本のブランド、街、ホスピタリティのために、一律料金、撮影から納品まで15日間のスプリント。このサイトと同じカメラ、レンズ、ルックで制作します。')}</p>
         <a class="btn" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)} <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="svc-grid">
-      {services.map((s) => (
-        <div class="svc-card reveal"><span class="svc-no">{s.no}</span><h4>{t(lang, s.name)}</h4><p>{t(lang, s.body)}</p><span class="price">{t(lang, s.from)}</span></div>
-      ))}
-    </div>
+    <OfferSlab lang={lang} />
     <div class="work-grid home">
       {work.slice(0, 2).map((w, i) => <WorkCard item={w} lang={lang} wide={i === 0} />)}
     </div>

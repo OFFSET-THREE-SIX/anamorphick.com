@@ -1,0 +1,84 @@
+/* ============================================================
+   ANAMORPHICK brand layer — from the 2026 pitch decks.
+   Cream paper gradient · black slides · deck red #e0261d
+   Hand-drawn wordmark (inline SVG) · capsule lens mark
+   Wide-tracked heavy "SEE MORE" tagline.
+   Loaded after anamorphick.css + studio.css so it wins.
+   ============================================================ */
+:root{
+  --paper:#f6eee2;
+  --paper-2:#f3e2d3;          /* peach end of the deck gradient */
+  --cream:#efe0a8;            /* capsule ring */
+  --red:#e0261d;
+  --red-ink:#b81c14;
+  --line:#d9cdbd;
+  --line-soft:#e6dccf;
+  --fill:#ece2d4;
+  --fill-2:#efe6da;
+  --fill-3:#f3ebe0;
+}
+body{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 45%,var(--paper-2) 100%) fixed,var(--paper);}
+html[data-theme="dark"] body,body.screening{background:var(--paper);}
+html[data-theme="dark"]{--paper-2:#0c0b0a;}
+
+/* wordmark + mark */
+.logo{display:inline-block;line-height:0;color:inherit;}
+.logo svg{display:block;width:100%;height:auto;overflow:visible;}
+.masthead .wordmark{width:clamp(240px,46vw,620px);font-size:0;color:var(--ink-1);}
+.masthead{gap:12px;}
+.see-more{font-family:var(--font-sans);font-weight:800;font-size:12px;letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;color:var(--ink-1);}
+.masthead .tagline{font-size:10px;letter-spacing:.32em;color:var(--ink-3);font-weight:600;}
+.foot .topflag .wm{width:clamp(200px,30vw,380px);font-size:0;color:var(--ink-1);}
+.foot .cols .footmark{width:150px;height:auto;margin-bottom:18px;}
+.menu-panel .menu-mark{width:120px;height:auto;}
+.menu-panel .mwm{width:220px;font-size:0;color:var(--ink-1);}
+
+/* deck-style section heads: black slab, heavy rule */
+.modhead .blk{background:#0d0806;}
+.modhead .line{height:3px;background:var(--ink);}
+html[data-theme="dark"] .modhead .line{height:1px;}
+.rule.heavy{height:3px;}
+.tag{background:var(--red);}
+
+/* black "slide" bands and red blocks, for deck rhythm */
+.slide-black{background:#0d0806;color:#f3e7cf;}
+.slide-black .headline,.slide-black h2,.slide-black h3{color:#f3e7cf;}
+.slide-red{background:var(--red);color:#fff;}
+.deckhead{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-sans);font-weight:800;font-size:11px;letter-spacing:.32em;text-transform:uppercase;border-bottom:3px solid currentColor;padding-bottom:10px;margin-bottom:28px;}
+.deckhead .r{color:var(--red);}
+
+/* title cards: Bodoni-style wide serif like the film titles */
+.title-card{font-family:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;font-weight:400;letter-spacing:.18em;text-transform:uppercase;}
+
+@media (max-width:640px){
+  .see-more{font-size:10px;letter-spacing:.5em;padding-left:.5em;}
+  .masthead .tagline{letter-spacing:.2em;}
+}
+
+/* ---------- the offer slab (deck "black slide") ---------- */
+.offer{position:relative;padding:clamp(24px,4vw,48px);border:0;}
+.offer .deckhead{color:#f3e7cf;}
+.offer .offer-wm{width:170px;color:#f3e7cf;}
+.offer-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;}
+.offer-eyebrow{display:block;font-family:var(--font-sans);font-weight:700;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--cream);}
+.offer-num{display:block;font-family:var(--font-display);font-size:clamp(72px,12vw,168px);line-height:.86;color:#f3e7cf;margin:10px 0 6px;}
+.offer-days{display:inline-block;background:var(--red);color:#fff;font-family:var(--font-sans);font-weight:800;font-size:13px;letter-spacing:.28em;text-transform:uppercase;padding:8px 14px;}
+.offer-days b{font-size:15px;}
+.offer-price p{font-family:var(--font-serif);font-size:18px;line-height:1.5;color:#d9cfbd;max-width:440px;margin:18px 0 0;}
+.offer-deliver{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid #f3e7cf;}
+.offer-deliver li{padding:14px 0 0;}
+.offer-deliver .n{display:block;font-family:var(--font-display);font-size:64px;line-height:.9;color:var(--red);}
+.offer-deliver .w{font-family:var(--font-sans);font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#f3e7cf;}
+.offer-inc{list-style:none;margin:0 0 16px;padding:0;}
+.offer-inc li{font-family:var(--font-serif);font-size:16px;line-height:1.45;color:#f3e7cf;padding:10px 0;border-bottom:1px solid #3a302a;}
+.offer-inc li::before{content:"";display:inline-block;width:18px;height:6px;border-radius:3px;background:var(--red);box-shadow:0 0 0 2px var(--cream);margin:0 12px 2px 0;vertical-align:middle;}
+.offer-gear{font-family:var(--font-serif);font-style:italic;font-size:14px;color:#a89e8e;margin:0 0 22px;}
+.offer .offer-mark{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(14px,2.5vw,30px);width:clamp(80px,9vw,130px);}
+.btn-red{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important;}
+@media (max-width:860px){.offer-grid{grid-template-columns:1fr;}.offer{padding-bottom:70px;}}
+.nav{background:var(--paper);border-top:3px solid var(--ink);}
+html[data-theme="dark"] .nav{border-top-color:#46443e;}
+.nav .stamp .logo{width:120px;vertical-align:middle;}
+@media (max-width:640px){
+  .offer .deckhead{flex-direction:column;align-items:flex-start;gap:10px;}
+}

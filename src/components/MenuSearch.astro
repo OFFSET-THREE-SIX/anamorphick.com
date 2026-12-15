@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { ui, t, href, altPath, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,8 +17,8 @@ const items: [keyof typeof ui.nav, string, { en: string; ja: string }][] = [
 <div class="scrim" id="scrim"></div>
 <aside class="menu-panel" id="menu" aria-hidden="true" aria-label={t(lang, ui.menu)}>
   <button class="close" id="menuClose">&#10005;&nbsp;&nbsp;{t(lang, ui.close)}</button>
-  <img class="menu-mark" src="/assets/mark-anamorphick.svg" width="40" height="40" alt="" />
-  <div class="mwm">An<span class="red">a</span>morphick</div>
+  <Logo variant="mark" class="menu-mark" />
+  <Logo class="mwm" />
   <div class="msub">{t(lang, ui.tagline)}</div>
   <nav>
     {items.map(([k, p, sm]) => <a href={href(lang, p)}>{t(lang, ui.nav[k])} <span class="sm">— {t(lang, sm)}</span></a>)}

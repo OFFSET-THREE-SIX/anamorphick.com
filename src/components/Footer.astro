@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { ui, t, href, type Lang } from '../i18n/ui';
 import { surveys, films, site } from '../data/content';
 interface Props { lang: Lang }
@@ -8,12 +9,12 @@ const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
 <footer class="foot">
   <div class="wrap">
     <div class="topflag">
-      <div class="wm">An<span class="red">a</span>morphick</div>
+      <Logo class="wm" />
       <div class="epi">{L('“everything experiential”', '「すべては体験から」')}</div>
     </div>
     <div class="cols">
       <div>
-        <img class="footmark" src="/assets/mark-anamorphick.svg" width="52" height="52" alt="ANAMORPHICK maker's mark" />
+        <Logo variant="mark" class="footmark" />
         <p class="about">{t(lang, ui.footer.about)}</p>
       </div>
       <div>
