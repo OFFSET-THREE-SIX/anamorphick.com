@@ -168,12 +168,12 @@ export const offer = {
     ja: '撮影から納品まで、一律料金。撮影・ポスト・納品まで15日間。',
   } as L,
   deliverables: [
-    { n: '3', en: 'Shorts', ja: 'ショート' },
-    { n: '1', en: 'Medium', ja: 'ミディアム' },
-    { n: '1', en: 'Long', ja: 'ロング' },
+    { n: '3', en: 'Shorts', ja: 'ショート', len: { en: '90 sec each', ja: '各90秒' } },
+    { n: '1', en: 'Medium', ja: 'ミディアム', len: { en: '4:30', ja: '4分30秒' } },
+    { n: '1', en: 'Long', ja: 'ロング', len: { en: '15 min', ja: '15分' } },
   ],
   includes: [
-    { en: 'Original music, written and produced in-house', ja: 'オリジナル音楽（自社で作曲・制作）' },
+    { en: 'Original music. We write, choose and mix our own', ja: 'オリジナル音楽。自社で作曲・選曲・ミックス' },
     { en: 'Colour graded by instinct, the image, and the style we agree on', ja: '直感と映像、合意したスタイルに基づくカラーグレーディング' },
     { en: 'Full cinema kit owned by the studio. No rental line items', ja: '機材はすべてスタジオ所有。レンタル費の計上なし' },
   ] as L[],

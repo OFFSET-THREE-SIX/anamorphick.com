@@ -17,7 +17,7 @@ const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
     </div>
     <div class="offer-body">
       <ol class="offer-deliver">
-        {offer.deliverables.map((d) => <li><span class="n">{d.n}</span><span class="w">{lang === 'ja' ? d.ja : d.en}</span></li>)}
+        {offer.deliverables.map((d) => <li><span class="n">{d.n}</span><span class="w">{lang === 'ja' ? d.ja : d.en}</span><span class="len">{t(lang, d.len)}</span></li>)}
       </ol>
       <ul class="offer-inc">{offer.includes.map((i) => <li>{t(lang, i)}</li>)}</ul>
       <p class="offer-gear">{t(lang, offer.gearNote)}</p>

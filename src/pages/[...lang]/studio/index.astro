@@ -15,11 +15,11 @@ const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
 const steps = [
   [L('Agree', '合意'), L('A call before the sprint: what we are making, who it is for, and the style we agree on for the grade. Then the fee is fixed.', 'スプリント前の打ち合わせ。何をつくるか、誰に届けるか、グレーディングのスタイルを合意し、料金を確定します。')],
   [L('Shoot', '撮影'), L('Our own cinema kit: GFX100 II, anamorphic and character glass, practical light. A small crew that doesn’t take over your space.', '自社所有のシネマ機材：GFX100 II、アナモルフィックやキャラクターレンズ、実光。場所を占領しない少人数で。')],
-  [L('Post', 'ポスト'), L('Edit, original music written in the studio, sound, titles, and a grade by instinct, the image, and our agreement.', '編集、スタジオで作曲するオリジナル音楽、音、タイトル。直感と映像、合意に基づくグレーディング。')],
-  [L('Deliver', '納品'), L('Three shorts, one medium, one long. Inside fifteen days of the shoot starting.', 'ショート3本、ミディアム1本、ロング1本。撮影開始から15日以内に。')],
+  [L('Post', 'ポスト'), L('Edit, original music we write, choose and mix ourselves, sound, titles, and a grade by instinct, the image, and our agreement.', '編集、自社で作曲・選曲・ミックスするオリジナル音楽、音、タイトル。直感と映像、合意に基づくグレーディング。')],
+  [L('Deliver', '納品'), L('Three 90-second shorts, one 4:30 medium, one 15-minute long. Inside fifteen days of the shoot starting.', '90秒のショート3本、4分30秒のミディアム1本、15分のロング1本。撮影開始から15日以内に。')],
 ];
 ---
-<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('A $10,000 flat-fee shoot, start to finish: a 15-day sprint delivering 3 shorts, 1 medium and 1 long, with original music. Washington, DC.', '一律1万ドル、15日間のスプリントでショート3本・ミディアム1本・ロング1本を納品。オリジナル音楽付き。')}>
+<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('A $10,000 flat-fee shoot, start to finish: a 15-day sprint delivering three 90-sec shorts, a 4:30 medium and a 15-min long, with original music. Washington, DC.', '一律1万ドル、15日間のスプリントでショート3本・ミディアム1本・ロング1本を納品。オリジナル音楽付き。')}>
   <section class="page-hero wrap">
     <p class="eyebrow">{t(lang, ui.nav.studio)}</p>
     <h1 class="headline">{L('Work that looks like cinema', '映画のように見える仕事')}</h1>

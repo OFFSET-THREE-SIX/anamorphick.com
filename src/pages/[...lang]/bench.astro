@@ -15,16 +15,16 @@ const rules = [
   L('Film, batteries and a short walkthrough included with every camera.', 'すべてのカメラにフィルム、電池、簡単な説明付き。'),
 ];
 ---
-<SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Film cameras to rent, a darkroom and a studio room with north light in Washington, DC.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
+<SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Cinema and film kit rented for artisan work, plus film developing in the studio darkroom. Washington, DC.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
   <section class="page-hero wrap">
     <p class="eyebrow">{t(lang, ui.nav.bench)}</p>
-    <h1 class="headline">{L('Cameras, a darkroom & a quiet room', 'カメラ、暗室、静かな部屋')}</h1>
-    <p class="lede">{L('The studio keeps a small bench of cameras, a darkroom and a room with north light, and shares them with the people around it.', 'スタジオの小さな機材棚、暗室、北向きの光が入る部屋を、まわりの人たちと分かち合います。')}</p>
+    <h1 class="headline">{L('Kit for artisan work, and a darkroom', '職人仕事のための機材と暗室')}</h1>
+    <p class="lede">{L('The same kit the studio shoots on, rented to people doing artisan work: makers, small crews and personal films that will be treated with care. Film is developed here too, in the studio darkroom.', 'スタジオが撮影に使う機材を、職人的な仕事をする人へ貸し出します。作り手、少人数のクルー、大切に扱われる個人作品のために。フィルム現像もスタジオの暗室で行います。')}</p>
   </section>
   <div class="wrap section tight"><Cinema src="/assets/frames/frames-wall.jpg" alt="" ratio="2.39" /></div>
 
   <section class="section wrap" id="gear">
-    <ModHead title={L('Camera rentals', 'カメラレンタル')} kicker={L('Rates and list are being confirmed', '料金・機材は確認中')} />
+    <ModHead title={L('Rentals for artisan work', '職人仕事向けレンタル')} kicker={L('Tell us the project. Rates and list being confirmed', '企画をお聞かせください。料金・機材は確認中')} />
     <div class="gear-grid">
       {gear.map((g) => (
         <div class="gear-card reveal">
@@ -41,7 +41,7 @@ const rules = [
   </section>
 
   <section class="section wrap" id="services">
-    <ModHead title={L('Darkroom & studio', '暗室・スタジオ')} />
+    <ModHead title={L('Film developing & the studio', 'フィルム現像・スタジオ')} />
     <div class="svc-grid">
       {benchServices.map((s) => (
         <div class="svc-card reveal"><h4>{t(lang, s.name)}</h4><p>{t(lang, s.body)}</p><span class="price">{t(lang, s.price)}</span><a class="btn btn--ghost" href={s.book} rel="noopener">{t(lang, s.cta)} <span aria-hidden="true">→</span></a></div>

@@ -82,3 +82,4 @@ html[data-theme="dark"] .nav{border-top-color:#46443e;}
 @media (max-width:640px){
   .offer .deckhead{flex-direction:column;align-items:flex-start;gap:10px;}
 }
+.offer-deliver .len{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--cream);margin-top:6px;}
