@@ -12,7 +12,7 @@ const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
 const rules = [
   L('Photo ID and a card on file for the deposit, released on return.', '身分証と、返却時に解除されるデポジット用カード。'),
   L('Pick-up and return at the studio in Washington, DC. Local delivery on request.', 'ワシントンDCのスタジオで受け渡し。近隣配送は要相談。'),
-  L('Film, batteries and a short walkthrough included with every camera.', 'すべてのカメラにフィルム、電池、簡単な説明付き。'),
+  L('Batteries, cards and a short walkthrough included with every camera.', 'すべてのカメラに電池、カード、簡単な説明付き。'),
 ];
 ---
 <SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Cinema and film kit rented for artisan work, plus film developing in the studio darkroom. Washington, DC.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
@@ -24,7 +24,7 @@ const rules = [
   <div class="wrap section tight"><Cinema src="/assets/frames/frames-wall.jpg" alt="" ratio="2.39" /></div>
 
   <section class="section wrap" id="gear">
-    <ModHead title={L('Rentals for artisan work', '職人仕事向けレンタル')} kicker={L('Tell us the project. Rates and list being confirmed', '企画をお聞かせください。料金・機材は確認中')} />
+    <ModHead title={L('Rentals for artisan work', '職人仕事向けレンタル')} kicker={L('Rates set against current market rental prices. Tell us the project', '料金は現在の市場レンタル価格を基準に設定。企画をお聞かせください')} />
     <div class="gear-grid">
       {gear.map((g) => (
         <div class="gear-card reveal">

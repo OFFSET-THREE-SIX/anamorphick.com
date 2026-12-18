@@ -34,7 +34,7 @@ const items: [keyof typeof ui.nav, string, { en: string; ja: string }][] = [
   <div class="swrap">
     <label class="slabel" for="searchInput">{t(lang, ui.searchLabel)}</label>
     <div class="sfield"><input type="search" id="searchInput" autocomplete="off" placeholder={t(lang, ui.searchPh)} /></div>
-    <div class="shint">{lang === 'en' ? 'Try:' : '例：'} <b>Mona Lisa</b> <b>Georgetown</b> <b>LUT</b> <b>Capitol Hill</b> <b>{lang === 'en' ? 'commission' : '依頼'}</b></div>
+    <div class="shint">{lang === 'en' ? 'Try:' : '例：'} <b>Georgetown</b> <b>LUT</b> <b>Capitol Hill</b> <b>{lang === 'en' ? 'commission' : '依頼'}</b></div>
     <ol class="sresults" id="searchResults" aria-live="polite"></ol>
   </div>
 </div>

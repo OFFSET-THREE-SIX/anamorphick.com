@@ -26,33 +26,6 @@ export interface Film {
 
 export const films: Film[] = [
   {
-    slug: 'mona-lisa',
-    title: { en: 'Mona Lisa', ja: 'モナ・リザ' },
-    year: 2026,
-    runtime: { en: '3 min', ja: '3分' },
-    status: 'coming',
-    logline: {
-      en: 'One December Saturday in Georgetown, seen through anamorphic glass: toy windows, holiday bars, ivy on a narrow alley.',
-      ja: '12月のある土曜日、ジョージタウン。アナモルフィックレンズ越しに見るおもちゃのショーウィンドウ、クリスマスのバー、細い路地の蔦。',
-    },
-    synopsis: {
-      en: 'A short city film shot in a single day on the GFX100 II with a Blazar Remus 1.5x and graded in the studio’s Vertigo/Technicolor look. It is a portrait of a neighborhood at the moment it dresses for the holidays, and of the small, bright objects people press against the glass.',
-      ja: 'GFX100 II と Blazar Remus 1.5x で一日で撮影し、スタジオのヴァーティゴ／テクニカラー・ルックで仕上げた短編。ホリデーの装いをまとう街と、ガラス越しに並ぶ小さく鮮やかなものたちの肖像。',
-    },
-    poster: '/assets/frames/ivy-alley.jpg',
-    still: '/assets/frames/hero-narrow-alley.jpg',
-    frames: ['/assets/frames/toy-shelf.jpg', '/assets/frames/bar-christmas.jpg', '/assets/frames/wreath-sky.jpg', '/assets/frames/georgetown-corner.jpg', '/assets/frames/m-street.jpg', '/assets/frames/monument.jpg'],
-    trailer: '/media/mona-lisa-trailer.mp4',
-    rentalPrice: '$7',
-    releaseDate: '2027-01-16',
-    credits: [
-      { role: { en: 'Director, camera, edit, colour', ja: '監督・撮影・編集・カラー' }, name: 'Noah' },
-      { role: { en: 'Production', ja: '製作' }, name: 'ANAMORPHICK' },
-    ],
-    kit: 'Fujifilm GFX100 II · Blazar Remus 1.5x · F-Log2 · Vertigo/Technicolor v2',
-    placeholder: true,
-  },
-  {
     slug: 'garden-railway',
     title: { en: 'The Garden Railway', ja: 'ガーデン・レイルウェイ' },
     year: 2026,
@@ -347,22 +320,6 @@ export const products: Product[] = [
     available: true,
     placeholder: true,
   },
-  {
-    handle: 'mona-lisa-bundle',
-    type: 'bundle',
-    title: { en: 'Mona Lisa: Film + LUT + Stills', ja: 'モナ・リザ：映画＋LUT＋スチル' },
-    sub: { en: 'Available after the first drop', ja: '初回公開後に販売' },
-    price: '$39',
-    image: '/assets/frames/toy-shelf.jpg',
-    details: [
-      { en: 'Download of the film in 4K', ja: '4K本編ダウンロード' },
-      { en: 'The Vertigo / Technicolor LUT', ja: 'ヴァーティゴ／テクニカラー LUT' },
-      { en: '12 graded stills', ja: 'グレーディング済みスチル12点' },
-    ],
-    body: { en: 'Everything from the film, to keep.', ja: '作品のすべてを手元に。' },
-    available: false,
-    placeholder: true,
-  },
 ];
 
 export interface Gear {
@@ -374,12 +331,14 @@ export interface Gear {
   dep: string;
 }
 
-// TODO(Noah): replace with the real rental list and rates.
+// Noah's own kit. Rates set from market comparisons (Dec 2026):
+// GFX100 II — KEH $314/3 days, $408/week. Blazar Remus 4-lens set — Lensrentals $179/3 days,
+// $256/week; LensProToGo $209/4 days. Canon R5 C — LensProToGo $175/4 days.
+// Local pick-up day rates sit a little above mail-order per-day; weekly ~3x day. Noah to confirm.
 export const gear: Gear[] = [
-  { name: 'Leica M6', fmt: { en: '35mm rangefinder · 0.72×', ja: '35mmレンジファインダー · 0.72×' }, kind: '35mm', day: '$45', week: '$160', dep: '$400' },
-  { name: 'Mamiya 7 II', fmt: { en: 'Medium-format rangefinder · 6×7', ja: '中判レンジファインダー · 6×7' }, kind: '120', day: '$60', week: '$220', dep: '$600' },
-  { name: 'Hasselblad 500C/M', fmt: { en: 'Medium-format SLR · 80mm Planar', ja: '中判一眼レフ · 80mm Planar' }, kind: '120', day: '$55', week: '$200', dep: '$700' },
-  { name: 'Nikon FM2 + 50mm', fmt: { en: '35mm SLR · f/1.4 prime', ja: '35mm一眼レフ · f/1.4単焦点' }, kind: '35mm', day: '$30', week: '$110', dep: '$250' },
+  { name: 'Fujifilm GFX100 II', fmt: { en: 'Medium-format 8K · F-Log2', ja: '中判8K · F-Log2' }, kind: 'GFX', day: '$150', week: '$450', dep: '$1,500' },
+  { name: 'Blazar Remus 1.5x set', fmt: { en: 'Anamorphic · 33 / 50 / 85 / 125mm', ja: 'アナモルフィック · 33／50／85／125mm' }, kind: '1.5x', day: '$95', week: '$300', dep: '$1,000' },
+  { name: 'Canon EOS R5 C', fmt: { en: '8K cinema body · Canon 709 / Log', ja: '8Kシネマボディ · Canon 709／Log' }, kind: 'RF', day: '$75', week: '$225', dep: '$1,000' },
 ];
 
 export const benchServices: { name: L; body: L; price: L; cta: L; book: string }[] = [
