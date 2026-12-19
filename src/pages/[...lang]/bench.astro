@@ -11,11 +11,11 @@ const lang = getLang(Astro.params);
 const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
 const rules = [
   L('Photo ID and a card on file for the deposit, released on return.', '身分証と、返却時に解除されるデポジット用カード。'),
-  L('Pick-up and return at the studio in Washington, DC. Local delivery on request.', 'ワシントンDCのスタジオで受け渡し。近隣配送は要相談。'),
+  L('Pick-up and return at the studio on Glebe Road, Arlington, VA. Local delivery on request.', 'バージニア州アーリントン、グリーブ・ロードのスタジオで受け渡し。近隣配送は要相談。'),
   L('Batteries, cards and a short walkthrough included with every camera.', 'すべてのカメラに電池、カード、簡単な説明付き。'),
 ];
 ---
-<SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Cinema and film kit rented for artisan work, plus film developing in the studio darkroom. Washington, DC.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
+<SiteShell lang={lang} active="bench" title={L('The Bench — Rentals & Studio · ANAMORPHICK', 'ベンチ — レンタル・スタジオ · ANAMORPHICK')} description={L('Cinema and film kit rented for artisan work, plus film developing in the studio darkroom. Arlington, VA.', 'フィルムカメラのレンタル、暗室、北向きの光が入るスタジオ。ワシントンDC。')}>
   <section class="page-hero wrap">
     <p class="eyebrow">{t(lang, ui.nav.bench)}</p>
     <h1 class="headline">{L('Kit for artisan work, and a darkroom', '職人仕事のための機材と暗室')}</h1>
