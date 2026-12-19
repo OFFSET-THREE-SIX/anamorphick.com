@@ -1,0 +1,27 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import Cinema from '../../../components/Cinema.astro';
+import Dispatch from '../../../components/Dispatch.astro';
+import { ui, t, href } from '../../../i18n/ui';
+import { langPathsFor, getLang, fmtDate } from '../../../i18n/paths';
+import { posts, type Post } from '../../../data/content';
+
+export function getStaticPaths() {
+  return langPathsFor(posts, (p) => ({ slug: p.slug }), (p) => ({ post: p }));
+}
+const { post } = Astro.props as { post: Post };
+const lang = getLang(Astro.params);
+---
+<SiteShell lang={lang} active="journal" title={`${t(lang, post.title)} · ANAMORPHICK`} description={t(lang, post.deck)} image={post.image}>
+  <article>
+    <header class="page-hero wrap narrow">
+      <p class="eyebrow"><a href={href(lang, '/journal')}>{t(lang, ui.nav.journal)}</a> · {t(lang, post.cat)}</p>
+      <h1 class="headline">{t(lang, post.title)}</h1>
+      <p class="lede">{t(lang, post.deck)}</p>
+      <p class="byline"><b>ANAMORPHICK</b> · {fmtDate(lang, post.date)}</p>
+    </header>
+    <div class="wrap section tight"><Cinema src={post.image} alt="" eager /></div>
+    <div class="wrap narrow prose section tight" set:html={t(lang, post.body)} />
+  </article>
+  <div class="wrap section"><Dispatch lang={lang} /></div>
+</SiteShell>

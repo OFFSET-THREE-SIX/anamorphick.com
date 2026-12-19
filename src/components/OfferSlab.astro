@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import { offer } from '../data/content';
+import { t, href, ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; cta?: boolean }
+const { lang, cta = true } = Astro.props;
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<div class="offer slide-black reveal">
+  <div class="deckhead"><Logo class="offer-wm" /><span>{L('See more', 'See more')} · <span class="r">{t(lang, offer.name)}</span></span></div>
+  <div class="offer-grid">
+    <div class="offer-price">
+      <span class="offer-eyebrow">{L('Flat fee · shoot to delivery', '一律料金 · 撮影から納品まで')}</span>
+      <span class="offer-num">{offer.priceLabel}</span>
+      <span class="offer-days"><b>15</b> {L('day sprint', '日間スプリント')}</span>
+      <p>{t(lang, offer.summary)}</p>
+    </div>
+    <div class="offer-body">
+      <ol class="offer-deliver">
+        {offer.deliverables.map((d) => <li><span class="n">{d.n}</span><span class="w">{lang === 'ja' ? d.ja : d.en}</span><span class="len">{t(lang, d.len)}</span></li>)}
+      </ol>
+      <ul class="offer-inc">{offer.includes.map((i) => <li>{t(lang, i)}</li>)}</ul>
+      <p class="offer-gear">{t(lang, offer.gearNote)}</p>
+      {cta && <a class="btn btn-red" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)} <span aria-hidden="true">→</span></a>}
+    </div>
+  </div>
+  <Logo variant="mark" class="offer-mark" />
+</div>

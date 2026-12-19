@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import { ui, t, href, type Lang } from '../i18n/ui';
+import { surveys, films, site } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="topflag">
+      <Logo class="wm" />
+      <div class="epi">{L('“everything experiential”', '「すべては体験から」')}</div>
+    </div>
+    <div class="cols">
+      <div>
+        <Logo variant="mark" class="footmark" />
+        <p class="about">{t(lang, ui.footer.about)}</p>
+      </div>
+      <div>
+        <h4>{t(lang, ui.nav.studio)}</h4>
+        <ul>
+          <li><a href={href(lang, '/studio')}>{L('Services', 'サービス')}</a></li>
+          <li><a href={href(lang, '/studio#work')}>{L('Selected work', '実績')}</a></li>
+          <li><a href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{t(lang, ui.nav.films)} &amp; {t(lang, ui.nav.photography)}</h4>
+        <ul>
+          {films.slice(0, 2).map((f) => <li><a href={href(lang, `/films/${f.slug}`)}>{t(lang, f.title)}</a></li>)}
+          {surveys.slice(0, 2).map((s) => <li><a href={href(lang, `/photography/${s.slug}`)}>No. {s.no} — {t(lang, s.title)}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>{t(lang, ui.nav.shop)} &amp; {t(lang, ui.nav.bench)}</h4>
+        <ul>
+          <li><a href={href(lang, '/shop?type=print')}>{L('Prints', 'プリント')}</a></li>
+          <li><a href={href(lang, '/shop?type=lut')}>{L('LUTs', 'LUT')}</a></li>
+          <li><a href={href(lang, '/bench')}>{L('Rentals & rooms', 'レンタル・スタジオ')}</a></li>
+          <li><a href={`mailto:${site.benchEmail}`}>{site.benchEmail}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{L('Follow', 'フォロー')}</h4>
+        <ul>
+          <li><a href={href(lang, '/channels')}>YouTube</a></li>
+          <li><a href={site.instagram} rel="noopener">Instagram</a></li>
+          <li><a href="#dispatch" data-dispatch>{t(lang, ui.newsletter.eyebrow)}</a></li>
+          <li><a href={href(lang, '/journal')}>{t(lang, ui.nav.journal)}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>{t(lang, ui.footer.legal)} · <a href={href(lang, '/about')}>{t(lang, ui.nav.about)}</a> · <a href={href(lang, '/legal/terms')}>{t(lang, ui.footer.terms)}</a> · <a href={href(lang, '/legal/privacy')}>{t(lang, ui.footer.privacy)}</a></span>
+      <span class="badge">Washington, DC</span>
+    </div>
+  </div>
+</footer>

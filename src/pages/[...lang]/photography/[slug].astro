@@ -1,0 +1,36 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import Cinema from '../../../components/Cinema.astro';
+import { ui, t, href } from '../../../i18n/ui';
+import { langPathsFor, getLang } from '../../../i18n/paths';
+import { surveys, type Survey } from '../../../data/content';
+
+export function getStaticPaths() {
+  return langPathsFor(surveys, (s) => ({ slug: s.slug }), (s) => ({ survey: s }));
+}
+const { survey: s } = Astro.props as { survey: Survey };
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const i = surveys.findIndex((x) => x.slug === s.slug);
+const next = surveys[(i + 1) % surveys.length];
+---
+<SiteShell lang={lang} active="photography" title={`No. ${s.no} ${t(lang, s.title)} · ANAMORPHICK`} description={t(lang, s.deck)} image={s.cover}>
+  <section class="page-hero wrap">
+    <p class="eyebrow"><a href={href(lang, '/photography')}>The Vernaculars</a> · No. {s.no} · {t(lang, s.place)}</p>
+    <h1 class="headline">{t(lang, s.title)}</h1>
+    <p class="lede">{t(lang, s.deck)}</p>
+  </section>
+  <div class:list={['wrap section tight', { bw: s.tone === 'bw' }]}><Cinema src={s.cover} alt={t(lang, s.title)} eager ratio="1.85" slate={[`No. ${s.no}`, t(lang, s.place)]} /></div>
+  <section class:list={['wrap section survey-frames', { bw: s.tone === 'bw' }]}>
+    {s.frames.map((f, n) => (
+      <figure class="reveal">
+        <img src={f.src} alt={f.title} loading="lazy" decoding="async" />
+        <figcaption><span class="n">{String(n + 1).padStart(2, '0')}</span> {f.title}</figcaption>
+      </figure>
+    ))}
+  </section>
+  <section class="wrap section survey-end">
+    <a class="btn" href={href(lang, '/shop?type=print')}>{L('Prints from this survey', 'このサーベイのプリント')} <span aria-hidden="true">→</span></a>
+    <a class="next-link" href={href(lang, `/photography/${next.slug}`)}>{L('Next survey', '次のサーベイ')}: No. {next.no} {t(lang, next.title)} →</a>
+  </section>
+</SiteShell>
