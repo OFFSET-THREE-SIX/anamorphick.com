@@ -267,7 +267,7 @@ export const products: Product[] = [
       { en: 'Archival pigment on cotton rag', ja: 'コットンラグ紙にアーカイバル顔料プリント' },
       { en: 'Signed and numbered', ja: '署名・エディション番号入り' },
     ],
-    body: { en: 'The first frame of the second survey, printed to order in Washington, DC.', ja: '第2サーベイ最初の一枚。ワシントンDCで受注生産。' },
+    body: { en: 'The first frame of the second survey, printed to order in Washington & Virginia.', ja: '第2サーベイ最初の一枚。ワシントン & バージニアで受注生産。' },
     available: true,
   },
   {

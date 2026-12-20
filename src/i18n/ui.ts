@@ -27,7 +27,7 @@ export function altPath(lang: Lang, pathname: string): string {
 }
 
 export const ui = {
-  tagline: { en: 'Cinematic Studio · Washington DC', ja: 'シネマティック・スタジオ · ワシントンDC' },
+  tagline: { en: 'Cinematic Studio · Washington & Virginia', ja: 'シネマティック・スタジオ · ワシントン & バージニア' },
   nav: {
     studio: { en: 'Studio', ja: 'スタジオ' },
     films: { en: 'Films', ja: '映画' },
@@ -93,8 +93,8 @@ export const ui = {
   },
   footer: {
     about: {
-      en: 'A cinematic studio making films, photographs and commissioned work with anamorphic glass and a Technicolor eye. Washington, DC.',
-      ja: 'アナモルフィックレンズとテクニカラーの眼で、映画・写真・依頼作品を制作するシネマティック・スタジオ。ワシントンDC。',
+      en: 'A cinematic studio making films, photographs and commissioned work with anamorphic glass and a Technicolor eye. Washington & Virginia.',
+      ja: 'アナモルフィックレンズとテクニカラーの眼で、映画・写真・依頼作品を制作するシネマティック・スタジオ。ワシントン & バージニア。',
     },
     legal: { en: '© 2026 ANAMORPHICK · An Offset LLC studio', ja: '© 2026 ANAMORPHICK · Offset LLC' },
     terms: { en: 'Terms', ja: '利用規約' },

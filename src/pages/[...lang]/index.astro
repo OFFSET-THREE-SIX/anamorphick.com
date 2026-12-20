@@ -22,11 +22,11 @@ const products = (await getProducts()).slice(0, 3);
 const [feature, ...rest] = posts;
 const offset = channels[0];
 ---
-<SiteShell lang={lang} title={L('ANAMORPHICK — Cinematic Studio, Washington DC', 'ANAMORPHICK — シネマティック・スタジオ')} description={t(lang, ui.footer.about)}>
+<SiteShell lang={lang} title={L('ANAMORPHICK — Cinematic Studio, Washington & Virginia', 'ANAMORPHICK — シネマティック・スタジオ')} description={t(lang, ui.footer.about)}>
   <section class="home-hero">
     <Cinema src="/assets/frames/hero-narrow-alley.jpg" alt="" eager slate={['ANAMORPHICK', L('Georgetown · 2026', 'ジョージタウン · 2026'), '2.39 : 1']} />
     <div class="wrap hero-cap">
-      <p class="eyebrow">{L('Cinematic studio · Washington, DC', 'シネマティック・スタジオ · ワシントンDC')}</p>
+      <p class="eyebrow">{L('Cinematic studio · Washington & Virginia', 'シネマティック・スタジオ · ワシントン & バージニア')}</p>
       <h1 class="headline">{L('See more', 'See more')}</h1>
       <p class="hero-deck">{L('Films shot through anamorphic glass, scored with our own music and graded by instinct. One flat fee, one fifteen-day sprint.', 'アナモルフィックレンズで撮り、自作の音楽をのせ、直感でグレーディングする映像。一律料金、15日間のスプリント。')}</p>
       <div class="hero-actions">
@@ -41,7 +41,7 @@ const offset = channels[0];
     <div class="studio-intro">
       <h2 class="statement">{L('Films, photographs and campaigns, shot through anamorphic glass and finished in a Technicolor grade.', 'アナモルフィックレンズで撮り、テクニカラーのグレードで仕上げる。映画、写真、そして広告。')}</h2>
       <div>
-        <p class="lede-sm">{L('ANAMORPHICK is a small studio in Washington, DC working for brands, places and hospitality in the US and Japan. One flat fee, one fifteen-day sprint from shoot to delivery, with the same camera, lenses and look you see on this site.', 'ANAMORPHICKはワシントンDCの小さなスタジオです。米国と日本のブランド、街、ホスピタリティのために、一律料金、撮影から納品まで15日間のスプリント。このサイトと同じカメラ、レンズ、ルックで制作します。')}</p>
+        <p class="lede-sm">{L('ANAMORPHICK is a small studio in Washington and Virginia working for brands, places and hospitality in the US and Japan. One flat fee, one fifteen-day sprint from shoot to delivery, with the same camera, lenses and look you see on this site.', 'ANAMORPHICKはワシントンとバージニアの小さなスタジオです。米国と日本のブランド、街、ホスピタリティのために、一律料金、撮影から納品まで15日間のスプリント。このサイトと同じカメラ、レンズ、ルックで制作します。')}</p>
         <a class="btn" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)} <span aria-hidden="true">→</span></a>
       </div>
     </div>
