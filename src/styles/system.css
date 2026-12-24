@@ -289,3 +289,23 @@ html[data-theme="dark"] .sec--cream{background:var(--c-cream);}
 @media (max-width:760px){.facts{grid-template-columns:1fr 1fr;}}
 .work-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4);}
 @media (max-width:860px){.work-row{grid-template-columns:1fr;}}
+
+/* ============================================================
+   RESTRAINT PASS (Noah 2026-12-24: "not so childish")
+   Smaller logo, no novelty tagline, tighter headline scale, quieter red.
+   ============================================================ */
+:root{--t-hero:clamp(36px,4.2vw,62px);--t-h2:clamp(26px,2.5vw,36px);--t-h3:clamp(20px,1.6vw,24px);}
+.topbar{padding:18px 0 14px;}
+.masthead{gap:6px;}
+.masthead .wordmark{width:clamp(170px,19vw,260px);}
+.see-more{display:none;}
+.masthead .tagline{font-size:10px;letter-spacing:.28em;}
+.cover{padding:var(--s-3) 0 var(--s-4);}
+.cover__title{letter-spacing:-.015em;line-height:1;}
+.cover__dateline{margin-bottom:var(--s-3);}
+.facts b{font-size:clamp(24px,2.4vw,32px);}
+.svc__price b{font-size:22px;}
+.svc__h{font-weight:400;}
+.rates td.name{font-weight:400;}
+.btn{letter-spacing:.14em;}
+.subbar__k{color:var(--c-cream);}
