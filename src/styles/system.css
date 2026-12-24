@@ -309,3 +309,7 @@ html[data-theme="dark"] .sec--cream{background:var(--c-cream);}
 .rates td.name{font-weight:400;}
 .btn{letter-spacing:.14em;}
 .subbar__k{color:var(--c-cream);}
+
+/* Darker paper (Noah 2026-12-24: "a tad darker, more interesting brown") */
+:root{--c-paper:#dfcfae;--c-cream:#e9dcbf;--c-rule:#bba684;--c-mid:#5f4f3c;--fill:#d4c29e;--fill-2:#d8c7a4;--fill-3:#e4d5b6;--line-soft:#cdb995;}
+.shead + .services,.shead + .faq,.shead + .steps li:first-child{border-top:0;}
