@@ -1,99 +1,123 @@
 ---
-import OfferSlab from '../../components/OfferSlab.astro';
+// Homepage. Order follows the buyer: what is this, what does it cost, proof, how to start.
 import SiteShell from '../../layouts/SiteShell.astro';
-import Cinema from '../../components/Cinema.astro';
-import ModHead from '../../components/ModHead.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import FilmCard from '../../components/FilmCard.astro';
-import SurveyCard from '../../components/SurveyCard.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import PostRow from '../../components/PostRow.astro';
-import LiteYT from '../../components/LiteYT.astro';
-import Dispatch from '../../components/Dispatch.astro';
-import { ui, t, href } from '../../i18n/ui';
-import { langPaths, getLang, fmtDate } from '../../i18n/paths';
-import { films, work, surveys, posts, channels } from '../../data/content';
-import { getProducts } from '../../lib/shopify';
+import SectionHead from '../../components/ds/SectionHead.astro';
+import ServiceCards from '../../components/ds/ServiceCards.astro';
+import RateTable from '../../components/ds/RateTable.astro';
+import Faq from '../../components/ds/Faq.astro';
+import SubscribeBar from '../../components/ds/SubscribeBar.astro';
+import ContactStrip from '../../components/ds/ContactStrip.astro';
+import { t, href, ui } from '../../i18n/ui';
+import { langPaths, getLang } from '../../i18n/paths';
+import { work, posts, offer } from '../../data/content';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params);
 const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
-const products = (await getProducts()).slice(0, 3);
-const [feature, ...rest] = posts;
-const offset = channels[0];
+const stories = posts.filter((p) => !p.draft).slice(0, 3);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'ANAMORPHICK',
+  url: 'https://anamorphick.com',
+  areaServed: ['Washington, DC', 'Virginia'],
+  address: { '@type': 'PostalAddress', streetAddress: 'Glebe Road', addressLocality: 'Arlington', addressRegion: 'VA', addressCountry: 'US' },
+  makesOffer: [
+    { '@type': 'Offer', name: 'The Sprint: film production', price: offer.price, priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Cinema camera and lens rental' },
+  ],
+};
 ---
-<SiteShell lang={lang} title={L('ANAMORPHICK — Cinematic Studio, Washington & Virginia', 'ANAMORPHICK — シネマティック・スタジオ')} description={t(lang, ui.footer.about)}>
-  <section class="home-hero">
-    <Cinema src="/assets/frames/hero-narrow-alley.jpg" alt="" eager slate={['ANAMORPHICK', L('Georgetown · 2026', 'ジョージタウン · 2026'), '2.39 : 1']} />
-    <div class="wrap hero-cap">
-      <p class="eyebrow">{L('Cinematic studio · Washington & Virginia', 'シネマティック・スタジオ · ワシントン & バージニア')}</p>
-      <h1 class="headline">{L('See more', 'See more')}</h1>
-      <p class="hero-deck">{L('Films shot through anamorphic glass, scored with our own music and graded by instinct. One flat fee, one fifteen-day sprint.', 'アナモルフィックレンズで撮り、自作の音楽をのせ、直感でグレーディングする映像。一律料金、15日間のスプリント。')}</p>
-      <div class="hero-actions">
-        <a class="btn" href={href(lang, '/studio')}>{L('See the offer', 'オファーを見る')} <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)}</a>
-      </div>
-    </div>
-  </section>
+<SiteShell lang={lang} title={L('ANAMORPHICK — Film production & cinema rentals, Washington & Virginia', 'ANAMORPHICK — 映像制作と機材レンタル')} description={L('Commercial films for a flat $10,000 in fifteen days, plus cinema camera and anamorphic lens rentals in Arlington, VA.', '一律1万ドル・15日間の映像制作と、バージニア州アーリントンでのシネマカメラ・アナモルフィックレンズのレンタル。')}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
-  <section class="section wrap" id="studio">
-    <ModHead title={t(lang, ui.nav.studio)} kicker={L('Commissions — the work that pays for the films', '依頼制作')} more={{ href: href(lang, '/studio'), label: t(lang, ui.viewAll) }} />
-    <div class="studio-intro">
-      <h2 class="statement">{L('Films, photographs and campaigns, shot through anamorphic glass and finished in a Technicolor grade.', 'アナモルフィックレンズで撮り、テクニカラーのグレードで仕上げる。映画、写真、そして広告。')}</h2>
+  <section class="cover wrap">
+    <div class="cover__dateline"><span>{L('Washington & Virginia', 'ワシントン & バージニア')}</span><span class="r">{L('Production · Rentals · Films · Journal', '制作 · レンタル · 映画 · ジャーナル')}</span></div>
+    <div class="cover__grid">
       <div>
-        <p class="lede-sm">{L('ANAMORPHICK is a small studio in Washington and Virginia working for brands, places and hospitality in the US and Japan. One flat fee, one fifteen-day sprint from shoot to delivery, with the same camera, lenses and look you see on this site.', 'ANAMORPHICKはワシントンとバージニアの小さなスタジオです。米国と日本のブランド、街、ホスピタリティのために、一律料金、撮影から納品まで15日間のスプリント。このサイトと同じカメラ、レンズ、ルックで制作します。')}</p>
-        <a class="btn" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)} <span aria-hidden="true">→</span></a>
+        <h1 class="cover__title">{L('Films for brands, made in fifteen days.', 'ブランドのための映像を、15日間で。')}</h1>
+        <p class="cover__deck">{L('A flat $10,000 covers the shoot, edit, colour, original score and five finished films. We also rent the cameras and anamorphic lenses we shoot on.', '一律1万ドルで、撮影・編集・カラー・オリジナル音楽、完成した5本の映像まで。撮影に使うカメラとアナモルフィックレンズのレンタルも行っています。')}</p>
+        <div class="cover__actions">
+          <a class="btn btn--red" href={href(lang, '/studio#enquire')}>{L('Book a call', '相談を予約')} →</a>
+          <a class="btn btn--ghost" href={href(lang, '/bench')}>{L('Rental rates', 'レンタル料金')}</a>
+        </div>
       </div>
-    </div>
-    <OfferSlab lang={lang} />
-    <div class="work-grid home">
-      {work.slice(0, 2).map((w, i) => <WorkCard item={w} lang={lang} wide={i === 0} />)}
+      <figure class="cover__frame"><img src="/assets/frames/hero-narrow-alley.jpg" alt={L('Still from a studio film: a narrow Georgetown alley at dusk, shot on anamorphic glass.', 'スタジオ作品のスチル：夕暮れのジョージタウンの路地。アナモルフィック撮影。')} fetchpriority="high" /><figcaption>GFX100 II · Blazar Remus 1.5x</figcaption></figure>
     </div>
   </section>
 
-  <section class="screening-band" id="films">
-    <div class="wrap section">
-      <ModHead title={t(lang, ui.nav.films)} kicker={L('Each new film opens for 48 hours', '新作は48時間限定で公開')} more={{ href: href(lang, '/films'), label: t(lang, ui.viewAll) }} />
-      <div class="film-grid">{films.map((f) => <FilmCard film={f} lang={lang} />)}</div>
+  <section class="wrap">
+    <div class="facts">
+      <div><b>{offer.priceLabel}</b><span>{L('Flat fee', '一律料金')}</span></div>
+      <div><b>15</b><span>{L('Days, shoot to delivery', '日間・撮影から納品')}</span></div>
+      <div><b>5</b><span>{L('Films per sprint', '本・1スプリント')}</span></div>
+      <div><b>$75</b><span>{L('Rentals from, per day', '〜／日 レンタル')}</span></div>
     </div>
   </section>
 
-  <section class="section wrap" id="photography">
-    <ModHead title={t(lang, ui.nav.photography)} kicker={L('The Vernaculars — one numbered survey at a time', 'ヴァナキュラー — 番号付きのサーベイ')} more={{ href: href(lang, '/photography'), label: t(lang, ui.viewAll) }} />
-    <div class="survey-grid">{surveys.map((s) => <SurveyCard survey={s} lang={lang} />)}</div>
+  <section class="sec wrap" id="services">
+    <SectionHead title={L('Four ways to work with us', '4つのサービス')} />
+    <ServiceCards lang={lang} />
   </section>
 
-  <section class="section wrap" id="shop">
-    <ModHead title={t(lang, ui.nav.shop)} kicker={L('Prints, LUTs, and later, cameras', 'プリント、LUT、そしていずれカメラも')} more={{ href: href(lang, '/shop'), label: t(lang, ui.viewAll) }} />
-    <div class="prints-grid">{products.map((p) => <ProductCard product={p} lang={lang} />)}</div>
-  </section>
-
-  <section class="section wrap" id="journal">
-    <ModHead title={t(lang, ui.nav.journal)} kicker={L('Notes from the bench and the grade', '撮影とグレーディングのノート')} more={{ href: href(lang, '/journal'), label: t(lang, ui.viewAll) }} />
-    <div class="journal-grid">
-      <a class="jfeature reveal" href={href(lang, `/journal/${feature.slug}`)}>
-        <figure><img class="ph" src={feature.image} alt="" loading="lazy" /></figure>
-        <p class="cat">{t(lang, feature.cat)}</p>
-        <h3 class="headline">{t(lang, feature.title)}</h3>
-        <p class="deck">{t(lang, feature.deck)}</p>
-        <span class="byline">{fmtDate(lang, feature.date)}</span>
-      </a>
-      <div class="jlist">{rest.map((p) => <PostRow post={p} lang={lang} />)}</div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="channels">
-    <ModHead title={t(lang, ui.nav.channels)} kicker={L('Free to watch, every week', '毎週、無料で')} more={{ href: href(lang, '/channels'), label: t(lang, ui.viewAll) }} />
-    <div class="channel-feature">
-      {offset.videos[0] && <LiteYT id={offset.videos[0]} title={offset.name} />}
-      <div>
-        <p class="eyebrow">{offset.handle}</p>
-        <h3 class="headline">{offset.name}</h3>
-        <p class="deck">{t(lang, offset.blurb)}</p>
-        <a class="btn btn--ghost" href={offset.url} rel="noopener">{L('Subscribe on YouTube', 'YouTubeで登録')} <span aria-hidden="true">→</span></a>
+  <section class="sec sec--cream" id="production">
+    <div class="wrap">
+      <SectionHead title={L('Production: the Sprint', '制作：スプリント')} kicker={L('One fee · one look · fifteen days', '一律料金 · ひとつのルック · 15日間')} more={{ href: href(lang, '/studio'), label: L('Full details', '詳しく') }} />
+      <div class="split">
+        <div>
+          <p class="lead">{t(lang, offer.summary)}</p>
+          <ul class="cover__lines">
+            {offer.deliverables.map((d) => <li><b>{d.n} × {lang === 'ja' ? d.ja : d.en}</b><span>{t(lang, d.len)}</span></li>)}
+            {offer.includes.map((i) => <li><b>{L('Included', '含む')}</b><span>{t(lang, i)}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <ol class="steps" style="grid-template-columns:1fr;gap:24px">
+            <li><h3>{L('A first call', '最初の相談')}</h3><p>{L('Scope, style and dates. Free, and you leave with a plan either way.', '内容、スタイル、日程を相談。無料です。')}</p></li>
+            <li><h3>{L('The sprint', 'スプリント')}</h3><p>{L('Shoot, edit, grade and score inside fifteen days. One sprint booked at a time.', '15日以内に撮影・編集・グレーディング・音楽まで。スプリントは一度に一件のみ。')}</p></li>
+            <li><h3>{L('Delivery', '納品')}</h3><p>{L('Three shorts, one medium and one long film, cut for where they will run.', 'ショート3本、ミディアム1本、ロング1本を、掲載先に合わせて納品。')}</p></li>
+          </ol>
+          <p style="margin-top:32px"><a class="btn btn--red" href={href(lang, '/studio#enquire')}>{L('Book a call', '相談を予約')} →</a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap section"><Dispatch lang={lang} /></div>
+  <section class="sec wrap" id="work">
+    <SectionHead title={L('Recent work', '最近の仕事')} more={{ href: href(lang, '/studio'), label: t(lang, ui.viewAll) }} />
+    <div class="work-row">{work.slice(0, 3).map((w) => <WorkCard item={w} lang={lang} />)}</div>
+  </section>
+
+  <section class="sec sec--cream" id="rentals">
+    <div class="wrap">
+      <SectionHead title={L('Rentals: the Bench', 'レンタル：ベンチ')} kicker={L('Pick-up on Glebe Road, Arlington', 'アーリントン、グリーブ・ロードで受け渡し')} more={{ href: href(lang, '/bench'), label: L('All kit & darkroom', '全機材・暗室') }} />
+      <RateTable lang={lang} />
+      <p class="rates-note">{L('Photo ID, a card for the deposit and insurance or our damage waiver. Batteries, cards and a walkthrough included.', '身分証、デポジット用カード、保険または損害免責が必要です。電池、カード、説明付き。')}</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="journal">
+    <SectionHead title={L('From the Journal', 'ジャーナルから')} kicker={L('Our own films, photographs and notes', '自主制作の映画・写真・ノート')} more={{ href: href(lang, '/journal'), label: t(lang, ui.viewAll) }} />
+    <div class="stories">
+      {stories.map((p) => (
+        <a class="story" href={href(lang, `/journal/${p.slug}`)}>
+          <figure><img src={p.image} alt="" loading="lazy" decoding="async" /></figure>
+          <span class="k">{t(lang, p.cat)}</span>
+          <h3>{t(lang, p.title)}</h3>
+          <p>{t(lang, p.deck)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec wrap" id="faq">
+    <SectionHead title={L('Questions', 'よくある質問')} />
+    <Faq lang={lang} />
+  </section>
+
+  <section class="sec--tight wrap">
+    <ContactStrip lang={lang} />
+    <SubscribeBar lang={lang} />
+  </section>
 </SiteShell>

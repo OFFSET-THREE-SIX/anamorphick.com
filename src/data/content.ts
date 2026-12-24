@@ -452,3 +452,78 @@ export const site = {
   benchEmail: 'bench@anamorphick.com',
   instagram: 'https://www.instagram.com/',
 };
+
+// The four businesses, in the order a visitor should meet them (Noah, 2026-12-24:
+// "rental house. production business. the media work. magazine").
+export const businesses: { key: string; kicker: L; title: L; body: L; priceFrom?: string; priceUnit?: L; cta: L; href: string }[] = [
+  {
+    key: 'production',
+    kicker: { en: 'Production', ja: '制作' },
+    title: { en: 'Films made to order', ja: '受注制作の映像' },
+    body: { en: 'One flat fee. Fifteen days from shoot to delivery: three shorts, one medium, one long, with our own score.', ja: '一律料金。撮影から納品まで15日間。ショート3本、ミディアム1本、ロング1本、オリジナル音楽付き。' },
+    priceFrom: '$10,000',
+    priceUnit: { en: 'flat', ja: '一律' },
+    cta: { en: 'Book a call', ja: '相談を予約' },
+    href: '/studio#enquire',
+  },
+  {
+    key: 'rentals',
+    kicker: { en: 'Rental house', ja: 'レンタル' },
+    title: { en: 'The Bench', ja: 'ベンチ' },
+    body: { en: 'The cameras and anamorphic glass we shoot on, for artisan work. Plus film developed in the studio darkroom.', ja: 'スタジオが使うカメラとアナモルフィックレンズを職人仕事向けに。暗室でのフィルム現像も。' },
+    priceFrom: '$75',
+    priceUnit: { en: '/ day', ja: '／日' },
+    cta: { en: 'See rates', ja: '料金を見る' },
+    href: '/bench',
+  },
+  {
+    key: 'media',
+    kicker: { en: 'Media', ja: 'メディア' },
+    title: { en: 'Our own films & photographs', ja: '自主制作の映画と写真' },
+    body: { en: 'Short films released in 48-hour windows, The Vernaculars photo surveys, and two YouTube channels.', ja: '48時間限定で公開する短編、写真シリーズ「ヴァナキュラー」、2つのYouTubeチャンネル。' },
+    cta: { en: 'Watch', ja: '観る' },
+    href: '/films',
+  },
+  {
+    key: 'magazine',
+    kicker: { en: 'Magazine', ja: 'マガジン' },
+    title: { en: 'The Journal', ja: 'ジャーナル' },
+    body: { en: 'Notes from set, the kit and the grade. Free by email, the day each issue, film or print comes out.', ja: '撮影現場、機材、グレーディングのノート。新しい号・映画・プリントの公開日にメールで無料配信。' },
+    priceFrom: 'Free',
+    cta: { en: 'Read', ja: '読む' },
+    href: '/journal',
+  },
+];
+
+export const faqs: { q: L; a: L; group: 'production' | 'rentals' | 'general' }[] = [
+  {
+    group: 'production',
+    q: { en: 'What does the $10,000 cover?', ja: '1万ドルには何が含まれますか？' },
+    a: { en: 'The whole job: shoot, edit, colour, original music and delivery of three 90-second shorts, one 4:30 medium and one 15-minute long film. The studio owns its kit, so there are no equipment line items.', ja: '撮影、編集、カラー、オリジナル音楽、そして90秒のショート3本、4分30秒のミディアム1本、15分のロング1本の納品まで。機材はスタジオ所有のため、機材費の計上はありません。' },
+  },
+  {
+    group: 'production',
+    q: { en: 'How long does it take?', ja: '期間はどのくらいですか？' },
+    a: { en: 'Fifteen days from the first shoot day to final delivery. We book one sprint at a time.', ja: '最初の撮影日から最終納品まで15日間。スプリントは一度に一件だけお受けします。' },
+  },
+  {
+    group: 'production',
+    q: { en: 'We want more than one sprint. Can we work together long term?', ja: '継続して依頼できますか？' },
+    a: { en: 'Yes. Most clients start with one sprint and come back each season. A first call is free.', ja: 'はい。多くのお客様は1回のスプリントから始め、季節ごとに続けています。最初のご相談は無料です。' },
+  },
+  {
+    group: 'rentals',
+    q: { en: 'What do I need to rent?', ja: 'レンタルに必要なものは？' },
+    a: { en: 'Photo ID, a card for the deposit (released on return), and either a certificate of insurance or our damage waiver. Pick-up and return are at the studio on Glebe Road, Arlington.', ja: '身分証、返却時に解除されるデポジット用のカード、そして保険証明書または当方の損害免責。受け渡しはアーリントン、グリーブ・ロードのスタジオです。' },
+  },
+  {
+    group: 'rentals',
+    q: { en: 'Who do you rent to?', ja: 'どんな人に貸し出していますか？' },
+    a: { en: 'People doing artisan work: makers, small crews and personal films that will be treated with care. Tell us about the project when you reserve.', ja: '作り手、少人数のクルー、大切に扱われる個人作品など、職人的な仕事をする方へ。予約時に企画をお聞かせください。' },
+  },
+  {
+    group: 'general',
+    q: { en: 'Where are you?', ja: 'どこにありますか？' },
+    a: { en: 'Washington and Virginia. The studio, darkroom and rental counter are on Glebe Road in Arlington, VA.', ja: 'ワシントンとバージニア。スタジオ、暗室、レンタル窓口はバージニア州アーリントンのグリーブ・ロードにあります。' },
+  },
+];

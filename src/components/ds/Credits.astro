@@ -1,0 +1,19 @@
+---
+// Design system: story credits. Every line can point at a way to buy or book.
+import { href as h, type Lang } from '../../i18n/ui';
+export interface CreditLine { label: string; value: string; cta?: string; href?: string }
+interface Props { lang: Lang; lines: CreditLine[]; title?: string }
+const { lang, lines, title = lang === 'ja' ? 'クレジット' : 'Credits' } = Astro.props;
+---
+<aside class="credits" aria-label={title}>
+  <p class="credits__h">{title}</p>
+  <dl>
+    {lines.map((l) => (
+      <div class="credits__row">
+        <dt>{l.label}</dt>
+        <dd>{l.value}</dd>
+        {l.cta && l.href ? <a class="credits__cta" href={h(lang, l.href)}>{l.cta} →</a> : <span></span>}
+      </div>
+    ))}
+  </dl>
+</aside>

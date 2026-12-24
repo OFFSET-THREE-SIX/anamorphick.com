@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import { ui, t, href, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; active?: string }
 const { lang, active } = Astro.props;
-const keys = ['studio', 'films', 'photography', 'shop', 'bench', 'journal', 'channels'] as const;
+const keys = ['studio', 'bench', 'films', 'photography', 'journal', 'shop', 'channels'] as const;
 const paths: Record<string, string> = { studio: '/studio', films: '/films', photography: '/photography', shop: '/shop', bench: '/bench', journal: '/journal', channels: '/channels' };
 ---
 <nav class="nav" id="nav" aria-label="Primary">
@@ -21,6 +21,7 @@ const paths: Record<string, string> = { studio: '/studio', films: '/films', phot
     </div>
     <a class="stamp" href={href(lang, '/')} aria-label="ANAMORPHICK home"><Logo /></a>
     <div class="grp">
+      <a class="btn btn--red btn--sm nav-cta" href={href(lang, '/studio#enquire')}>{lang === 'ja' ? '相談を予約' : 'Book a call'}</a>
       <button class="iconbtn" id="searchBtn" aria-label={t(lang, ui.search)} aria-controls="search"><img src="/assets/icon-search.svg" width="20" height="20" alt="" /></button>
     </div>
   </div>

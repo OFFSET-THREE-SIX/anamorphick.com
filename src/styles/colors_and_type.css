@@ -12,7 +12,6 @@
    Loaded from Google Fonts CDN. If working offline, drop .ttf files
    into fonts/ and swap the @font-face declarations.
 -------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   /* ---------- INK / NEUTRALS ---------- */

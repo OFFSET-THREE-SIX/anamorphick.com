@@ -2,6 +2,7 @@
 import '../styles/anamorphick.css';
 import '../styles/studio.css';
 import '../styles/brand.css';
+import '../styles/system.css';
 import type { Lang } from '../i18n/ui';
 import { altPath } from '../i18n/ui';
 interface Props { lang: Lang; title: string; description: string; image?: string; screening?: boolean; noindex?: boolean }
@@ -38,7 +39,7 @@ const shop = {
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script is:inline>(function(){try{var t=localStorage.getItem('anamorphick-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 </head>
