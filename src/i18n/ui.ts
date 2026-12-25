@@ -27,7 +27,7 @@ export function altPath(lang: Lang, pathname: string): string {
 }
 
 export const ui = {
-  tagline: { en: 'Cinematic Studio · Washington & Virginia', ja: 'シネマティック・スタジオ · ワシントン & バージニア' },
+  tagline: { en: 'Medium format · Digital & film · Washington & Virginia', ja: '中判 · デジタル & フィルム · ワシントン & バージニア' },
   nav: {
     studio: { en: 'Studio', ja: 'スタジオ' },
     films: { en: 'Films', ja: '映画' },
