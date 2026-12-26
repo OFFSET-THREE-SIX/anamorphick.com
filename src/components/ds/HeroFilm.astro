@@ -19,7 +19,16 @@ const src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute
     const btn = band.querySelector<HTMLButtonElement>('.film-band__sound');
     if (!frame || !btn) return;
     const send = (func: string) => frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
-    frame.addEventListener('load', () => band.classList.add('is-ready'));
+    // Show the film only once YouTube reports it is playing; until then the poster stays.
+    frame.addEventListener('load', () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*'));
+    window.addEventListener('message', (e) => {
+      if (e.source !== frame.contentWindow || typeof e.data !== 'string') return;
+      try {
+        const d = JSON.parse(e.data);
+        const state = d.info?.playerState ?? (d.event === 'onStateChange' ? d.info : undefined);
+        if (state === 1) band.classList.add('is-ready');
+      } catch { /* not a player message */ }
+    });
     btn.addEventListener('click', () => {
       const on = btn.getAttribute('aria-pressed') !== 'true';
       send(on ? 'unMute' : 'mute');
