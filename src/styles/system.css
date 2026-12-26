@@ -327,3 +327,12 @@ html[data-theme="dark"] .sec--cream{background:var(--c-cream);}
 .cover--below .cover__title{max-width:none;}
 .cover--below .cover__deck{max-width:34em;}
 @media (max-width:700px){.film-band__cap{display:none}}
+/* Homepage intro, layout B (Noah 2026-12-26) */
+.intro__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-4);border-bottom:1px solid var(--c-rule);padding-bottom:var(--s-3);margin-bottom:var(--s-3);}
+.intro__head .cover__title{margin:0;}
+.intro__head .cover__actions{flex:none;}
+.intro__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4);}
+.intro__kicker{font-family:var(--f-label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-red);margin:0 0 var(--s-1);}
+.intro__h{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.15;margin:0 0 var(--s-1);}
+.intro__cols p:last-child{margin:0;font-size:17px;line-height:1.5;}
+@media (max-width:900px){.intro__head{flex-direction:column;align-items:flex-start}.intro__cols{grid-template-columns:1fr;gap:var(--s-3)}}

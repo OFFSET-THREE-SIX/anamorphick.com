@@ -36,12 +36,30 @@ const ld = {
 
   <HeroFilm youtubeId="2vFjoBi_Xkk" title={L('Strings and Georgetown Trees, a studio film', 'スタジオ作品「Strings and Georgetown Trees」')} caption="Strings and Georgetown Trees · GFX100 II · Blazar Remus 1.5x" poster="/assets/frames/hero-narrow-alley.jpg" soundOn={L('Sound on', '音声オン')} soundOff={L('Sound off', '音声オフ')} />
 
-  <section class="cover cover--below wrap">
-    <h1 class="cover__title">{L('Medium format, digital and film.', '中判、デジタルとフィルム。')}</h1>
-    <p class="cover__deck">{L('A production studio and rental house built on medium format: the GFX100 II for digital, medium-format film developed in our own darkroom. We prefer projects that blend formats. Brand films for a flat $10,000 in fifteen days.', '中判を軸にした制作スタジオとレンタルハウス。デジタルはGFX100 II、中判フィルムは自社暗室で現像。フォーマットを組み合わせる案件を好みます。ブランド映像は一律1万ドル・15日間。')}</p>
-    <div class="cover__actions">
-      <a class="btn btn--red" href={href(lang, '/studio#enquire')}>{L('Book a call', '相談を予約')} →</a>
-      <a class="btn btn--ghost" href={href(lang, '/bench')}>{L('Rental rates', 'レンタル料金')}</a>
+  <section class="cover cover--below intro wrap">
+    <div class="intro__head">
+      <h1 class="cover__title">{L('Medium format, digital and film.', '中判、デジタルとフィルム。')}</h1>
+      <div class="cover__actions">
+        <a class="btn btn--red" href={href(lang, '/studio#enquire')}>{L('Book a call', '相談を予約')} →</a>
+        <a class="btn btn--ghost" href={href(lang, '/bench')}>{L('Rental rates', 'レンタル料金')}</a>
+      </div>
+    </div>
+    <div class="intro__cols">
+      <div>
+        <p class="intro__kicker">{L('The difference', '違い')}</p>
+        <h2 class="intro__h">{L('Medium format', '中判')}</h2>
+        <p>{L('The GFX100 II for digital, medium- and large-format film developed in our own darkroom. We prefer projects that blend formats.', 'デジタルはGFX100 II、中判・大判フィルムは自社暗室で現像。フォーマットを組み合わせる案件を好みます。')}</p>
+      </div>
+      <div>
+        <p class="intro__kicker">{L('Production', '制作')}</p>
+        <h2 class="intro__h">{L('Films for a flat $10,000', '一律1万ドルの映像制作')}</h2>
+        <p>{L('Fifteen days from shoot to delivery: three shorts, one medium, one long, with our own score.', '撮影から納品まで15日間。ショート3本、ミディアム1本、ロング1本、音楽もオリジナル。')}</p>
+      </div>
+      <div>
+        <p class="intro__kicker">{L('Rentals & darkroom', 'レンタルと暗室')}</p>
+        <h2 class="intro__h">{L('The Bench', 'ザ・ベンチ')}</h2>
+        <p>{L('Medium-format digital and anamorphic glass from $75 a day, plus film developing in the studio.', '中判デジタルとアナモルフィックレンズを1日75ドルから。スタジオでのフィルム現像も。')}</p>
+      </div>
     </div>
   </section>
 
