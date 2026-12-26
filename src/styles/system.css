@@ -313,3 +313,17 @@ html[data-theme="dark"] .sec--cream{background:var(--c-cream);}
 /* Darker paper (Noah 2026-12-24: "a tad darker, more interesting brown") */
 :root{--c-paper:#dfcfae;--c-cream:#e9dcbf;--c-rule:#bba684;--c-mid:#5f4f3c;--fill:#d4c29e;--fill-2:#d8c7a4;--fill-3:#e4d5b6;--line-soft:#cdb995;}
 .shead + .services,.shead + .faq,.shead + .steps li:first-child{border-top:0;}
+
+/* Film band: homepage film, full width, about a third of the screen (Noah, option B). */
+.film-band{position:relative;width:100%;height:clamp(220px,33vh,420px);overflow:hidden;background:#0d0a08;}
+.film-band__poster,.film-band__video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+.film-band__poster{width:100%;height:100%;object-fit:cover;}
+.film-band__video{width:max(100%,calc(clamp(220px,33vh,420px) * 16 / 9));aspect-ratio:16/9;height:auto;border:0;pointer-events:none;opacity:0;transition:opacity .8s;}
+.film-band.is-ready .film-band__video{opacity:1;}
+.film-band__cap{position:absolute;left:24px;bottom:20px;font-family:var(--f-label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#f4ead6;text-shadow:0 1px 6px rgba(0,0,0,.6);}
+.film-band__sound{position:absolute;right:24px;bottom:16px;font-family:var(--f-label);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f4ead6;background:rgba(20,14,10,.55);border:1px solid rgba(244,234,214,.6);padding:10px 16px;cursor:pointer;}
+.film-band__sound:hover,.film-band__sound[aria-pressed="true"]{background:var(--c-red);border-color:var(--c-red);}
+.cover--below{padding-top:var(--s-4);}
+.cover--below .cover__title{max-width:none;}
+.cover--below .cover__deck{max-width:34em;}
+@media (max-width:700px){.film-band__cap{display:none}}

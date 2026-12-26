@@ -1,0 +1,31 @@
+---
+// Full-width film band at the top of the homepage. Plays muted on loop; the
+// button toggles sound. Source is a YouTube id for now and can move to a
+// self-hosted file later without changing the layout.
+interface Props { youtubeId: string; title: string; caption: string; poster: string; soundOn: string; soundOff: string; }
+const { youtubeId, title, caption, poster, soundOn, soundOff } = Astro.props;
+const src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1&vq=highres`;
+---
+<section class="film-band" aria-label={title}>
+  <img class="film-band__poster" src={poster} alt="" fetchpriority="high" />
+  <iframe class="film-band__video" src={src} title={title} allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+  <span class="film-band__cap">{caption}</span>
+  <button type="button" class="film-band__sound" aria-pressed="false" data-on={soundOn} data-off={soundOff}>♪ {soundOn}</button>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.film-band').forEach((band) => {
+    const frame = band.querySelector<HTMLIFrameElement>('iframe');
+    const btn = band.querySelector<HTMLButtonElement>('.film-band__sound');
+    if (!frame || !btn) return;
+    const send = (func: string) => frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+    frame.addEventListener('load', () => band.classList.add('is-ready'));
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      send(on ? 'unMute' : 'mute');
+      if (on) send('playVideo');
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = `♪ ${on ? btn.dataset.off : btn.dataset.on}`;
+    });
+  });
+</script>
