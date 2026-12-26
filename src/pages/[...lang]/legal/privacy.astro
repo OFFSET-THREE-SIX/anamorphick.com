@@ -1,0 +1,15 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { site } from '../../../data/content';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+---
+<SiteShell lang={lang} noindex title="Privacy · ANAMORPHICK" description="How ANAMORPHICK handles your information.">
+  <section class="page-hero wrap narrow"><p class="eyebrow">Legal</p><h1 class="headline">Privacy</h1><p class="lede">Draft placeholder. Needs legal review before launch, including Japan's APPI.</p></section>
+  <section class="wrap narrow prose section tight">
+    <h2>What we collect</h2><p>Your email address and interests when you join the Dispatch (stored with Kit), the details you send in an enquiry (delivered to the studio by email), and order details handled by Shopify and our rentals partner.</p>
+    <h2>What we don't do</h2><p>We don't sell your data. The site sets no advertising cookies. YouTube videos load only when you press play.</p>
+    <h2>Your choices</h2><p>Every email has an unsubscribe link. To see or delete what we hold, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</SiteShell>

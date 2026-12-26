@@ -1,0 +1,57 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ModHead from '../../../components/ModHead.astro';
+import WorkCard from '../../../components/WorkCard.astro';
+import EnquiryForm from '../../../components/EnquiryForm.astro';
+import Cinema from '../../../components/Cinema.astro';
+import OfferSlab from '../../../components/OfferSlab.astro';
+import { ui, t } from '../../../i18n/ui';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { work } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const steps = [
+  [L('Agree', '合意'), L('A call before the sprint: what we are making, who it is for, and the style we agree on for the grade. Then the fee is fixed.', 'スプリント前の打ち合わせ。何をつくるか、誰に届けるか、グレーディングのスタイルを合意し、料金を確定します。')],
+  [L('Shoot', '撮影'), L('Our own cinema kit: GFX100 II, anamorphic and character glass, practical light. A small crew that doesn’t take over your space.', '自社所有のシネマ機材：GFX100 II、アナモルフィックやキャラクターレンズ、実光。場所を占領しない少人数で。')],
+  [L('Post', 'ポスト'), L('Edit, original music we write, choose and mix ourselves, sound, titles, and a grade by instinct, the image, and our agreement.', '編集、自社で作曲・選曲・ミックスするオリジナル音楽、音、タイトル。直感と映像、合意に基づくグレーディング。')],
+  [L('Deliver', '納品'), L('Three 90-second shorts, one 4:30 medium, one 15-minute long. Inside fifteen days of the shoot starting.', '90秒のショート3本、4分30秒のミディアム1本、15分のロング1本。撮影開始から15日以内に。')],
+];
+---
+<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('A $10,000 flat-fee shoot, start to finish: a 15-day sprint delivering three 90-sec shorts, a 4:30 medium and a 15-min long, with original music. Washington & Virginia.', '一律1万ドル、15日間のスプリントでショート3本・ミディアム1本・ロング1本を納品。オリジナル音楽付き。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.studio)}</p>
+    <h1 class="headline">{L('Work that looks like cinema', '映画のように見える仕事')}</h1>
+    <p class="lede">{L('We make films for brands, places and hospitality: a hotel bar at golden hour, a shop window in December, a neighbourhood that wants to be visited. One flat fee of $10,000 covers the shoot from start to finish, in a fifteen-day sprint, in English or Japanese.', 'ブランド、街、ホスピタリティのために映像と写真をつくります。夕暮れのホテルのバー、12月のショーウィンドウ、訪れたくなる街。撮影から納品まで一律1万ドル、15日間のスプリントで。日本語・英語対応。')}</p>
+  </section>
+  <div class="wrap section tight"><Cinema src="/assets/frames/m-street.jpg" alt="" slate={["ANAMORPHICK", L("M Street · Georgetown", "Mストリート · ジョージタウン")]} /></div>
+
+  <section class="section wrap">
+    <ModHead title={L('The offer', 'オファー')} kicker={L('One price. One sprint. No rental line items.', '一律料金。15日間。レンタル費なし。')} />
+    <OfferSlab lang={lang} cta={false} />
+  </section>
+
+  <section class="section wrap" id="work">
+    <ModHead title={L('Selected work', '実績')} kicker={L('Studio series while client work clears for publication', 'クライアント案件は公開許可後に掲載')} />
+    <div class="work-grid">{work.map((w, i) => <WorkCard item={w} lang={lang} wide={i === 0} />)}</div>
+  </section>
+
+  <section class="section wrap">
+    <ModHead title={L('The 15-day sprint', '15日間のスプリント')} kicker={L('Shoot → post → delivery', '撮影 → ポスト → 納品')} />
+    <ol class="steps">
+      {steps.map(([h, b], i) => <li class="reveal"><span class="step-no">0{i + 1}</span><h3>{h}</h3><p>{b}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="section wrap" id="enquire">
+    <ModHead title={t(lang, ui.commission)} kicker={L('Replies within two working days', '2営業日以内にご返信')} />
+    <div class="enquire-grid">
+      <div class="enquire-note">
+        <p>{L('Tell us what you are making and roughly when. The fee is flat, so no budget range needed. A short answer is fine; we will ask the rest on a call.', '何をつくりたいか、だいたいの時期を教えてください。料金は一律なので予算の目安は不要です。短くて構いません。詳しくは打ち合わせで伺います。')}</p>
+        <p class="small">{L('Licensing a film or a single frame? Choose “Licensing” and name the piece.', '作品や写真のライセンスをご希望の場合は「ライセンス」を選び、作品名をお書きください。')}</p>
+      </div>
+      <EnquiryForm lang={lang} />
+    </div>
+  </section>
+</SiteShell>

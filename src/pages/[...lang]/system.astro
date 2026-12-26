@@ -1,0 +1,61 @@
+---
+// Living style guide. Every token and component, rendered from the real code. Not indexed.
+import SiteShell from '../../layouts/SiteShell.astro';
+import SectionHead from '../../components/ds/SectionHead.astro';
+import ServiceCards from '../../components/ds/ServiceCards.astro';
+import RateTable from '../../components/ds/RateTable.astro';
+import Credits from '../../components/ds/Credits.astro';
+import Faq from '../../components/ds/Faq.astro';
+import SubscribeBar from '../../components/ds/SubscribeBar.astro';
+import ContactStrip from '../../components/ds/ContactStrip.astro';
+import { langPaths, getLang } from '../../i18n/paths';
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const colours = [
+  ['Paper', '--c-paper', '#EEE3CC'], ['Cream', '--c-cream', '#FAF2E0'], ['Ink', '--c-ink', '#241A12'],
+  ['Ink soft', '--c-ink-soft', '#4A3D31'], ['Mid', '--c-mid', '#6B5B47'], ['Rule', '--c-rule', '#CDBDA3'],
+  ['Red (action)', '--c-red', '#B4412E'], ['Mustard', '--c-mustard', '#C99A3B'],
+];
+const type = [
+  ['Hero / --t-hero', 'cover__title', 'Films for brands, made in fifteen days.'],
+  ['H2 / --t-h2', 'h2', 'Production: the Sprint'],
+  ['H3 / --t-h3', 'svc__h', 'Films made to order'],
+  ['Lead / --t-lead', 'lead', 'One flat fee for a shoot from start to finish.'],
+  ['Body / --t-body', '', 'Body copy is Libre Caslon at 18px, 1.6 line height, kept under 75 characters a line.'],
+  ['Label / --t-label', 'k-label', 'Rental house'],
+];
+---
+<SiteShell lang={lang} noindex title="Design system · ANAMORPHICK" description="ANAMORPHICK design system: tokens and components.">
+  <section class="sec wrap">
+    <SectionHead as="h1" title="Design system" kicker="Tokens: src/styles/system.css · Components: src/components/ds/" />
+    <p class="lead">Rules: say what we do above the fold; show prices; one red action per section; real photos without filters; headings that scan; lines of 45–75 characters; text contrast at least 4.5:1.</p>
+
+    <div class="sg-block"><SectionHead title="Colour" />
+      <div class="sg-swatches">{colours.map(([n, v, h]) => <div class="sg-sw"><i style={`background:var(${v})`}></i><span>{n}</span><code>{v} · {h}</code></div>)}</div>
+    </div>
+
+    <div class="sg-block sg-type"><SectionHead title="Type" />
+      {type.map(([n, c, s]) => <div><code>{n}</code><p class={c} style="margin:0">{s}</p></div>)}
+    </div>
+
+    <div class="sg-block"><SectionHead title="Buttons" />
+      <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--red" href="#">Primary action →</a><a class="btn" href="#">Secondary</a><a class="btn btn--ghost" href="#">Ghost</a><a class="btn btn--ghost btn--sm" href="#">Small</a><a class="link-arrow" href="#">Text link →</a></p>
+    </div>
+
+    <div class="sg-block"><SectionHead title="Section head" kicker="Optional kicker" more={{ href: '#', label: 'View all' }} /></div>
+    <div class="sg-block"><SectionHead title="Service cards" /><ServiceCards lang={lang} /></div>
+    <div class="sg-block"><SectionHead title="Rate table" /><RateTable lang={lang} /></div>
+    <div class="sg-block"><SectionHead title="Credits" />
+      <Credits lang={lang} lines={[
+        { label: 'Shot on', value: 'GFX100 II, Blazar Remus 1.5x', cta: 'Rent it', href: '/bench' },
+        { label: 'Colour', value: 'Vertigo / Technicolor LUT', cta: 'Buy it', href: '/shop' },
+        { label: 'Made in', value: 'A fifteen-day Sprint', cta: 'Commission', href: '/studio#enquire' },
+      ]} />
+    </div>
+    <div class="sg-block"><SectionHead title="Steps" />
+      <ol class="steps"><li><h3>A first call</h3><p>Scope, style and dates.</p></li><li><h3>The sprint</h3><p>Fifteen days.</p></li><li><h3>Delivery</h3><p>Five films.</p></li></ol>
+    </div>
+    <div class="sg-block"><SectionHead title="FAQ" /><Faq lang={lang} group="rentals" schema={false} /></div>
+    <div class="sg-block"><SectionHead title="Contact + subscribe" /><ContactStrip lang={lang} /><SubscribeBar lang={lang} id="sg-sub" /></div>
+  </section>
+</SiteShell>

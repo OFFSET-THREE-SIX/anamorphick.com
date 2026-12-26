@@ -1,0 +1,21 @@
+---
+// Design system: one-line subscribe bar. Posts to the same Kit-backed /api/subscribe.
+import { ui, t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang; text?: string; id?: string }
+const { lang, text, id = 'dispatch' } = Astro.props;
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const off = L('Sign-ups open at launch. Thank you for your patience.', '登録はローンチ時に開始します。');
+const err = L('That didn’t go through. Please try again.', 'うまく送信できませんでした。もう一度お試しください。');
+---
+<div class="subbar" id={id}>
+  <span class="subbar__k">{t(lang, ui.subscribe)}</span>
+  <span class="subbar__t">{text ?? L('Every new issue, film and print, the day it drops. Free.', '新しい号、映画、プリントを公開日にお届け。無料。')}</span>
+  <form class="js-subscribe" action="/api/subscribe" method="post" data-msg-off={off} data-msg-err={err}>
+    <label class="sr" for={`sub-${id}`}>{L('Email address', 'メールアドレス')}</label>
+    <input id={`sub-${id}`} type="email" name="email" required placeholder={L('Your email', 'メールアドレス')} autocomplete="email" />
+    <input type="hidden" name="lang" value={lang} />
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit">{L('Join', '登録')} →</button>
+    <p class="ok" role="status" data-ok={t(lang, ui.newsletter.ok)}></p>
+  </form>
+</div>

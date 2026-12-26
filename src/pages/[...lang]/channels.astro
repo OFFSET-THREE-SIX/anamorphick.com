@@ -1,0 +1,28 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import ModHead from '../../components/ModHead.astro';
+import LiteYT from '../../components/LiteYT.astro';
+import { ui, t } from '../../i18n/ui';
+import { langPaths, getLang } from '../../i18n/paths';
+import { channels } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<SiteShell lang={lang} active="channels" title={L('Channels · ANAMORPHICK', 'チャンネル · ANAMORPHICK')} description={L('ANAMORPHICK films on YouTube: offset · 間 and The Local National.', 'YouTubeのANAMORPHICK作品：offset · 間 と The Local National。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.channels)}</p>
+    <h1 class="headline">{L('Free to watch', '無料で観る')}</h1>
+    <p class="lede">{L('Two channels, made in the studio and released every week. Every ANAMORPHICK film ends up here.', 'スタジオで制作し、毎週公開する2つのチャンネル。ANAMORPHICKの作品は、最後にすべてここに届きます。')}</p>
+  </section>
+  {channels.map((c) => (
+    <section class="wrap section">
+      <ModHead title={c.name} kicker={c.handle} more={{ href: c.url, label: L('Open on YouTube', 'YouTubeで開く') }} />
+      <div class="channel-feature">
+        {c.videos.length ? <LiteYT id={c.videos[0]} title={c.name} /> : <div class="lite-yt empty"><img src="/assets/frames/m-street.jpg" alt="" loading="lazy" /><span class="soon">{L('New episodes soon', '新エピソード準備中')}</span></div>}
+        <div><p class="deck">{t(lang, c.blurb)}</p><a class="btn btn--ghost" href={c.url} rel="noopener">{L('Subscribe', 'チャンネル登録')} <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  ))}
+</SiteShell>

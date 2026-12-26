@@ -1,0 +1,23 @@
+---
+// Design system: rental rate table, driven by `gear` in content.ts.
+import { gear, site } from '../../data/content';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang; caption?: string }
+const { lang, caption } = Astro.props;
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<table class="rates">
+  {caption && <caption>{caption}</caption>}
+  <thead><tr><th>{L('Kit', '機材')}</th><th>{L('Day', '1日')}</th><th>{L('Week', '1週間')}</th><th class="hide-sm">{L('Deposit', 'デポジット')}</th><th></th></tr></thead>
+  <tbody>
+    {gear.map((g) => (
+      <tr>
+        <td class="name">{g.name}<small>{t(lang, g.fmt)}</small></td>
+        <td class="num">{g.day}</td>
+        <td class="num">{g.week}</td>
+        <td class="num hide-sm">{g.dep}</td>
+        <td class="act"><a class="btn btn--ghost btn--sm" href={`mailto:${site.benchEmail}?subject=${encodeURIComponent('Availability: ' + g.name)}`}>{L('Check dates', '空きを確認')}</a></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

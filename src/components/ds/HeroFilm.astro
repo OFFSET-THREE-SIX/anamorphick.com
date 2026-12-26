@@ -1,0 +1,27 @@
+---
+// Full-width film band at the top of the homepage. Self-hosted <video>:
+// plays muted on loop (browsers only autoplay muted), the button toggles sound.
+interface Props { src: string; title: string; caption: string; poster: string; soundOn: string; soundOff: string; }
+const { src, title, caption, poster, soundOn, soundOff } = Astro.props;
+---
+<section class="film-band" aria-label={title}>
+  <video class="film-band__video" src={src} poster={poster} autoplay muted loop playsinline preload="auto"></video>
+  <span class="film-band__cap">{caption}</span>
+  <button type="button" class="film-band__sound" aria-pressed="false" data-on={soundOn} data-off={soundOff}>♪ {soundOn}</button>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.film-band').forEach((band) => {
+    const video = band.querySelector<HTMLVideoElement>('video');
+    const btn = band.querySelector<HTMLButtonElement>('.film-band__sound');
+    if (!video || !btn) return;
+    video.muted = true;
+    video.play().catch(() => {});
+    btn.addEventListener('click', () => {
+      const on = video.muted;
+      video.muted = !on;
+      if (on) video.play().catch(() => {});
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = `♪ ${on ? btn.dataset.off : btn.dataset.on}`;
+    });
+  });
+</script>

@@ -1,0 +1,15 @@
+---
+import type { Work } from '../data/content';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { item: Work; lang: Lang; wide?: boolean }
+const { item, lang, wide = false } = Astro.props;
+---
+<a class:list={['work-card reveal', { wide }]} href={href(lang, `/studio/work/${item.slug}`)}>
+  <div class="work-ph"><img src={item.cover} alt="" loading="lazy" decoding="async" /></div>
+  <div class="work-body">
+    <span class="work-client">{item.client}</span>
+    <h3 class="headline">{t(lang, item.title)}</h3>
+    <span class="work-kind">{t(lang, item.kind)}</span>
+    <p class="deck">{t(lang, item.summary)}</p>
+  </div>
+</a>

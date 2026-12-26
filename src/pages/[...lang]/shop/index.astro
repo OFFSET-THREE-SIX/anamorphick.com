@@ -1,0 +1,32 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { ui, t } from '../../../i18n/ui';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { getProducts } from '../../../lib/shopify';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const products = await getProducts();
+const filters = [['all', L('All', 'すべて')], ['print', L('Prints', 'プリント')], ['lut', 'LUTs'], ['bundle', L('Film bundles', '映画バンドル')], ['camera', L('Cameras', 'カメラ')]];
+---
+<SiteShell lang={lang} active="shop" title={L('Shop — Prints & LUTs · ANAMORPHICK', 'ショップ — プリント・LUT · ANAMORPHICK')} description={L('Signed archival prints, the studio LUT and film bundles from ANAMORPHICK.', '署名入りアーカイバルプリント、スタジオのLUT、映画バンドル。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.shop)}</p>
+    <h1 class="headline">{L('Prints, looks & kit', 'プリント、ルック、機材')}</h1>
+    <p class="lede">{L('Signed prints from the surveys and films, the LUT behind every frame on this site, and, soon, the cameras and lenses we trust.', 'サーベイと映画からの署名入りプリント、このサイトのすべてのフレームに使っているLUT、そして近く、信頼するカメラとレンズも。')}</p>
+  </section>
+  <section class="wrap section tight">
+    <div class="shop-filters" role="tablist">
+      {filters.map(([k, label]) => <button type="button" class:list={['chip', { on: k === 'all' }]} data-filter={k}>{label}</button>)}
+    </div>
+    <div class="prints-grid shop-grid">{products.map((p) => <ProductCard product={p} lang={lang} />)}</div>
+    <p class="shop-empty" hidden>{L('Cameras and lenses arrive later. Join the Dispatch to hear first.', 'カメラとレンズは後日。ディスパッチでいち早くお知らせします。')}</p>
+    <div class="prints-note">
+      <span class="pn"><b>{L('Printed to order', '受注生産')}</b> {L('in Washington & Virginia', 'ワシントン & バージニアで')}</span>
+      <span class="pn"><b>{L('Ships worldwide', '世界へ発送')}</b> {L('including Japan', '日本を含む')}</span>
+      <span class="pn"><b>{L('Digital goods', 'デジタル商品')}</b> {L('download instantly', 'すぐにダウンロード')}</span>
+    </div>
+  </section>
+</SiteShell>
