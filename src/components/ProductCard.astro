@@ -1,0 +1,19 @@
+---
+import type { Product } from '../data/content';
+import { ui, t, href, type Lang } from '../i18n/ui';
+interface Props { product: Product; lang: Lang }
+const { product: p, lang } = Astro.props;
+const typeLabel = { print: { en: 'Print', ja: 'プリント' }, lut: { en: 'LUT', ja: 'LUT' }, bundle: { en: 'Bundle', ja: 'バンドル' }, camera: { en: 'Camera', ja: 'カメラ' }, lens: { en: 'Lens', ja: 'レンズ' } }[p.type];
+---
+<a class:list={['print-card reveal', `type-${p.type}`, { bw: p.bw }]} href={href(lang, `/shop/${p.handle}`)} data-type={p.type}>
+  <div class="print-frame"><div class="print-mat"><img class="ph" src={p.image} alt="" loading="lazy" decoding="async" /></div></div>
+  <div class="print-info">
+    <div>
+      <span class="ptype">{t(lang, typeLabel)}</span>
+      <h3 class="headline">{t(lang, p.title)}</h3>
+      <div class="sub">{t(lang, p.sub)}</div>
+    </div>
+    <div class="price">{p.price}</div>
+  </div>
+  <div class="print-acquire">{p.available ? (lang === 'ja' ? '詳細を見る' : 'View') : t(lang, ui.soldOut)} <span class="arr">→</span></div>
+</a>

@@ -1,0 +1,25 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import Cinema from '../../components/Cinema.astro';
+import { ui, t, href } from '../../i18n/ui';
+import { langPaths, getLang } from '../../i18n/paths';
+import { site } from '../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<SiteShell lang={lang} active="about" title={L('About · ANAMORPHICK', 'スタジオについて · ANAMORPHICK')} description={t(lang, ui.footer.about)}>
+  <section class="page-hero wrap narrow">
+    <p class="eyebrow">{t(lang, ui.nav.about)}</p>
+    <h1 class="headline">{L('Everything experiential', 'すべては体験から')}</h1>
+    <p class="lede">{t(lang, ui.footer.about)}</p>
+  </section>
+  <div class="wrap section tight"><Cinema src="/assets/frames/gfx-awning.jpg" alt="" /></div>
+  <section class="wrap narrow prose section tight">
+    <p>{L('ANAMORPHICK started as a camera, a 1.5x anamorphic lens and a habit of walking the same streets until they looked new. It is now a studio with four parts: commissioned films and photographs, short films released in 48-hour windows, numbered photographic surveys, and a shop and bench for the tools behind them.', 'ANAMORPHICKは、一台のカメラと1.5倍のアナモルフィックレンズ、そして同じ道を新しく見えるまで歩く習慣から始まりました。今は4つの柱を持つスタジオです。依頼制作の映像と写真、48時間限定で公開する短編映画、番号付きの写真サーベイ、そしてそれを支える道具のショップとベンチ。')}</p>
+    <p>{L('Everything is shot on the same kit and finished in the same look, so what you see here is what you get when you commission us.', 'すべて同じ機材で撮り、同じルックで仕上げています。ここで見るものが、依頼したときに手にするものです。')}</p>
+    <p>{L('ANAMORPHICK is a studio of Offset LLC, Washington & Virginia.', 'ANAMORPHICKはOffset LLC（ワシントン & バージニア）のスタジオです。')} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p><a class="btn" href={href(lang, '/studio#enquire')}>{t(lang, ui.commission)} <span aria-hidden="true">→</span></a></p>
+  </section>
+</SiteShell>

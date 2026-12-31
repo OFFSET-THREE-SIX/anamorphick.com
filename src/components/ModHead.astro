@@ -1,0 +1,10 @@
+---
+interface Props { title: string; kicker?: string; id?: string; more?: { href: string; label: string } }
+const { title, kicker, id, more } = Astro.props;
+---
+<div class="modhead" id={id}>
+  <h2 class="blk">{title}</h2>
+  <span class="line"></span>
+  {kicker && <span class="kicker">{kicker}</span>}
+  {more && <a class="modmore" href={more.href}>{more.label} <span aria-hidden="true">→</span></a>}
+</div>

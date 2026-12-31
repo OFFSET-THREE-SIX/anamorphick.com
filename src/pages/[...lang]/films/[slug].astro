@@ -1,0 +1,61 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import Cinema from '../../../components/Cinema.astro';
+import ModHead from '../../../components/ModHead.astro';
+import Dispatch from '../../../components/Dispatch.astro';
+import { ui, t, href } from '../../../i18n/ui';
+import { langPathsFor, getLang, fmtDate } from '../../../i18n/paths';
+import { films, type Film } from '../../../data/content';
+
+export function getStaticPaths() {
+  return langPathsFor(films, (f) => ({ slug: f.slug }), (f) => ({ film: f }));
+}
+const { film } = Astro.props as { film: Film };
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const isYT = film.trailer?.startsWith('yt:');
+---
+<SiteShell lang={lang} active="films" screening title={`${t(lang, film.title)} (${film.year}) · ANAMORPHICK`} description={t(lang, film.logline)} image={film.still}>
+  <section class="film-hero">
+    <div class="wrap film-top">
+      <p class="eyebrow"><a href={href(lang, '/films')}>{t(lang, ui.nav.films)}</a> · {t(lang, ui.status[film.status])}</p>
+      <h1 class="headline">{t(lang, film.title)}</h1>
+    </div>
+    {film.trailer && !isYT
+      ? <figure class="cinema"><div class="cinema-frame"><video class="cinema-media" src={film.trailer} poster={film.still} controls playsinline preload="metadata"></video></div><figcaption>{t(lang, ui.watchTrailer)}</figcaption></figure>
+      : <Cinema src={film.still} alt={t(lang, film.title)} eager />}
+  </section>
+  <section class="wrap section film-info">
+    <div>
+      <p class="film-logline">{t(lang, film.logline)}</p>
+      <p class="film-syn">{t(lang, film.synopsis)}</p>
+      <dl class="film-specs">
+        <div><dt>{L('Year', '年')}</dt><dd>{film.year}</dd></div>
+        <div><dt>{L('Running time', '上映時間')}</dt><dd>{t(lang, film.runtime)}</dd></div>
+        <div><dt>{L('Kit', '機材')}</dt><dd>{film.kit}</dd></div>
+        {film.credits.map((c) => <div><dt>{t(lang, c.role)}</dt><dd>{c.name}</dd></div>)}
+      </dl>
+    </div>
+    <aside class="ticket">
+      <span class="ticket-k">{film.status === 'archive' ? L('Free to watch', '無料公開') : L('48-hour rental', '48時間レンタル')}</span>
+      {film.rentalPrice && <span class="ticket-price">{film.rentalPrice}</span>}
+      {film.releaseDate && film.status === 'coming' && (
+        <>
+          <span class="ticket-date">{L('Opens', '公開日')} {fmtDate(lang, film.releaseDate)} · {L('9 PM JST / 7 AM ET', '日本時間21時')}</span>
+          <span class="countdown" data-countdown={`${film.releaseDate}T21:00:00+09:00`} data-label-d={L('d', '日')} data-label-h={L('h', '時間')} data-label-m={L('m', '分')}></span>
+        </>
+      )}
+      {film.rentalUrl
+        ? <a class="btn" href={film.rentalUrl} rel="noopener">{t(lang, ui.rent48)} <span aria-hidden="true">→</span></a>
+        : film.status === 'archive'
+          ? <span class="ticket-note">{L('Watch on the channels page.', 'チャンネルページで視聴できます。')}</span>
+          : <a class="btn" href="#dispatch" data-dispatch>{t(lang, ui.notifyMe)} <span aria-hidden="true">→</span></a>}
+      <span class="ticket-note">{L('Stream in HD for 48 hours from when you press play. Secure checkout.', '再生開始から48時間、HDで視聴できます。安全な決済。')}</span>
+    </aside>
+  </section>
+  <section class="wrap section">
+    <ModHead title={L('Frames', 'フレーム')} />
+    <div class="frames-grid">{film.frames.map((f) => <figure class="reveal"><img src={f} alt="" loading="lazy" decoding="async" /></figure>)}</div>
+  </section>
+  <div class="wrap section"><Dispatch lang={lang} interest="films" image={film.poster} title={L('Get the drop first', 'いち早く公開を知る')} /></div>
+</SiteShell>

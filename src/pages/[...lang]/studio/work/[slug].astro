@@ -1,0 +1,40 @@
+---
+import SiteShell from '../../../../layouts/SiteShell.astro';
+import Cinema from '../../../../components/Cinema.astro';
+import ModHead from '../../../../components/ModHead.astro';
+import WorkCard from '../../../../components/WorkCard.astro';
+import { ui, t, href } from '../../../../i18n/ui';
+import { langPathsFor, getLang } from '../../../../i18n/paths';
+import { work, type Work } from '../../../../data/content';
+
+export function getStaticPaths() {
+  return langPathsFor(work, (w) => ({ slug: w.slug }), (w) => ({ item: w }));
+}
+const { item } = Astro.props as { item: Work };
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const others = work.filter((w) => w.slug !== item.slug).slice(0, 2);
+---
+<SiteShell lang={lang} active="studio" title={`${t(lang, item.title)} · ANAMORPHICK`} description={t(lang, item.summary)} image={item.cover}>
+  <section class="page-hero wrap">
+    <p class="eyebrow"><a href={href(lang, '/studio#work')}>{t(lang, ui.nav.studio)}</a> · {item.client} · {item.year}</p>
+    <h1 class="headline">{t(lang, item.title)}</h1>
+    <p class="lede">{t(lang, item.summary)}</p>
+  </section>
+  <div class="wrap section tight"><Cinema src={item.cover} alt={t(lang, item.title)} eager slate={[item.client, t(lang, item.kind)]} /></div>
+  <section class="wrap section case">
+    <div class="case-body"><p>{t(lang, item.body)}</p></div>
+    <aside class="case-side">
+      <h4>{L('Delivered', '納品物')}</h4>
+      <ul>{item.deliverables.map((d) => <li>{t(lang, d)}</li>)}</ul>
+      <a class="btn" href={href(lang, '/studio#enquire')}>{L('Start something similar', '同様の案件を相談する')} <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+  <section class="wrap section tight frames-3">
+    {item.frames.map((f) => <figure class="reveal"><img src={f} alt="" loading="lazy" decoding="async" /></figure>)}
+  </section>
+  <section class="wrap section">
+    <ModHead title={L('More work', 'その他の実績')} />
+    <div class="work-grid">{others.map((w) => <WorkCard item={w} lang={lang} />)}</div>
+  </section>
+</SiteShell>

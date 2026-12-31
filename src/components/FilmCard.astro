@@ -1,0 +1,12 @@
+---
+import type { Film } from '../data/content';
+import { ui, t, href, type Lang } from '../i18n/ui';
+interface Props { film: Film; lang: Lang }
+const { film, lang } = Astro.props;
+---
+<a class="film-card reveal" href={href(lang, `/films/${film.slug}`)}>
+  <div class="film-ph"><img src={film.poster} alt="" loading="lazy" decoding="async" /><span class={`film-status s-${film.status}`}>{t(lang, ui.status[film.status])}</span></div>
+  <div class="film-meta"><span>{film.year}</span><span>{t(lang, film.runtime)}</span></div>
+  <h3 class="headline">{t(lang, film.title)}</h3>
+  <p class="deck">{t(lang, film.logline)}</p>
+</a>

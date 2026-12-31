@@ -1,0 +1,20 @@
+---
+import type { Survey } from '../data/content';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { survey: Survey; lang: Lang }
+const { survey: s, lang } = Astro.props;
+const tone = { color: { en: 'Colour', ja: 'カラー' }, day: { en: 'Daylight', ja: 'デイライト' }, bw: { en: 'Monochrome', ja: 'モノクロ' } }[s.tone];
+---
+<a class:list={['survey-card reveal', { bw: s.tone === 'bw' }]} href={href(lang, `/photography/${s.slug}`)}>
+  <div class="ph-wrap">
+    <img src={s.cover} alt="" loading="lazy" decoding="async" />
+    <span class="num">No. {s.no}</span>
+    <span class="toneflag">{t(lang, tone)}</span>
+  </div>
+  <div class="body">
+    <span class="place">{t(lang, s.place)}</span>
+    <h3 class="headline">{t(lang, s.title)}</h3>
+    <p class="deck">{t(lang, s.deck)}</p>
+    <span class="more">{lang === 'ja' ? `${s.frames.length}枚を見る` : `See ${s.frames.length} frames`} <span class="arr">→</span></span>
+  </div>
+</a>

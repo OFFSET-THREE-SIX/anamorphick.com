@@ -1,0 +1,3 @@
+/rental /bench 301
+/vernaculars /photography 301
+/vernaculars/* /photography/:splat 301

@@ -1,0 +1,7 @@
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 92">
+  <defs><filter id="blur" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+  <path d="M24 10 C200 0 800 0 976 10 C1004 14 1004 78 976 82 C800 92 200 92 24 82 C-4 78 -4 14 24 10Z" fill="#0d0806"/>
+  <rect x="108" y="20" width="784" height="52" rx="22" fill="none" stroke="#f3e3ad" stroke-width="18" filter="url(#blur)" opacity=".6"/>
+  <rect x="108" y="20" width="784" height="52" rx="20" fill="#1a0c08" stroke="#efe0a8" stroke-width="9"/>
+  <path d="M120 46 C320 18 680 18 880 46 C680 74 320 74 120 46Z" fill="#e0261d"/>
+</svg>

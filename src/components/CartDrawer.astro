@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = lang === 'ja'
+  ? { title: 'カート', empty: 'カートは空です。', total: '小計', checkout: 'レジに進む', note: '配送料と税はShopifyのチェックアウトで計算されます。', off: '購入はローンチ時に開始します。', remove: '削除' }
+  : { title: 'Your cart', empty: 'Your cart is empty.', total: 'Subtotal', checkout: 'Checkout', note: 'Shipping and tax are calculated at Shopify checkout.', off: 'Checkout opens at launch.', remove: 'Remove' };
+---
+<aside class="cart-panel" id="cart" aria-hidden="true" aria-label={s.title} data-strings={JSON.stringify(s)}>
+  <div class="cart-head">
+    <span class="cart-title">{s.title}</span>
+    <button class="close" id="cartClose" aria-label="Close">&#10005;</button>
+  </div>
+  <ul class="cart-lines" id="cartLines"></ul>
+  <p class="cart-empty" id="cartEmpty">{s.empty}</p>
+  <div class="cart-foot">
+    <div class="cart-total"><span>{s.total}</span><b id="cartTotal">$0</b></div>
+    <button class="btn cart-checkout" id="cartCheckout">{s.checkout} <span aria-hidden="true">→</span></button>
+    <p class="cart-note" id="cartNote">{s.note}</p>
+  </div>
+</aside>

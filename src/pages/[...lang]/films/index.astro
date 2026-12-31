@@ -1,0 +1,32 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ModHead from '../../../components/ModHead.astro';
+import FilmCard from '../../../components/FilmCard.astro';
+import Dispatch from '../../../components/Dispatch.astro';
+import { ui, t } from '../../../i18n/ui';
+import { langPaths, getLang } from '../../../i18n/paths';
+import { films } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const windows = [
+  ['48h', L('The drop', '初回公開'), L('Each new film opens to the list for 48 hours, 9 PM in Tokyo and 7 AM in New York.', '新作はまずメールリストに48時間公開。日本時間21時スタート。')],
+  ['→', L('Keep it', '購入'), L('Afterwards, buy the film with its LUT and graded stills.', '公開後は、LUTとスチル付きで購入できます。')],
+  ['★', L('Festival run', '映画祭'), L('The strongest films go to festivals first and stay offline until their run ends.', '特に強い作品はまず映画祭へ。上映期間中はオンライン公開しません。')],
+  ['∞', L('Free', '無料公開'), L('Finally, every film lands free on YouTube.', '最後に、すべての作品をYouTubeで無料公開します。')],
+];
+---
+<SiteShell lang={lang} active="films" screening title={L('Films · ANAMORPHICK', '映画 · ANAMORPHICK')} description={L('Short films from ANAMORPHICK. Each new film opens for a 48-hour rental window.', 'ANAMORPHICKの短編映画。新作は48時間限定で公開。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.films)}</p>
+    <h1 class="headline">{L('The screening room', 'スクリーニング・ルーム')}</h1>
+    <p class="lede">{L('Short films made in the studio look. New work opens for 48 hours, then moves on.', 'スタジオのルックでつくる短編。新作は48時間だけ公開し、次の場所へ移ります。')}</p>
+  </section>
+  <section class="wrap section"><div class="film-grid big">{films.map((f) => <FilmCard film={f} lang={lang} />)}</div></section>
+  <section class="wrap section">
+    <ModHead title={L('How a film is released', '公開の流れ')} />
+    <ol class="windows">{windows.map(([n, h, b]) => <li class="reveal"><span class="wn">{n}</span><h3>{h}</h3><p>{b}</p></li>)}</ol>
+  </section>
+  <div class="wrap section"><Dispatch lang={lang} interest="films" image="/assets/frames/toy-case.jpg" title={L('Be in the room for the next drop', '次の公開に立ち会う')} /></div>
+</SiteShell>

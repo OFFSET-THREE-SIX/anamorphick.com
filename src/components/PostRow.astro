@@ -1,0 +1,15 @@
+---
+import type { Post } from '../data/content';
+import { t, href, type Lang } from '../i18n/ui';
+import { fmtDate } from '../i18n/paths';
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+---
+<a class="jrow" href={href(lang, `/journal/${post.slug}`)}>
+  <div>
+    <div class="cat">{t(lang, post.cat)}</div>
+    <div class="ttl">{t(lang, post.title)}</div>
+    <div class="byline">{fmtDate(lang, post.date)}</div>
+  </div>
+  <img class="jthumb" src={post.image} alt="" loading="lazy" decoding="async" />
+</a>

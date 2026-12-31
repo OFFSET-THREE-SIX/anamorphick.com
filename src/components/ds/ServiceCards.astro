@@ -1,0 +1,20 @@
+---
+// Design system: the four businesses, one card each, one action each.
+import { businesses } from '../../data/content';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="services">
+  {businesses.map((b) => (
+    <article class="svc" id={`svc-${b.key}`}>
+      <span class="svc__k">{t(lang, b.kicker)}</span>
+      <h3 class="svc__h">{t(lang, b.title)}</h3>
+      <p class="svc__p">{t(lang, b.body)}</p>
+      {b.priceFrom && (
+        <div class="svc__price">{b.key === 'rentals' && lang !== 'ja' ? 'From ' : ''}<b>{b.priceFrom}</b>{b.priceUnit && t(lang, b.priceUnit)}</div>
+      )}
+      <a class="link-arrow" href={href(lang, b.href)}>{t(lang, b.cta)} →</a>
+    </article>
+  ))}
+</div>

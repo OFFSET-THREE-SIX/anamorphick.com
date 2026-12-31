@@ -1,0 +1,10 @@
+---
+// Design system: section head. Italic Bodoni title over a heavy ink rule.
+interface Props { title: string; kicker?: string; more?: { href: string; label: string }; id?: string; as?: 'h1' | 'h2' }
+const { title, kicker, more, id, as: Tag = 'h2' } = Astro.props;
+---
+<div class="shead" id={id}>
+  <Tag class="shead__title">{title}</Tag>
+  {kicker && <span class="shead__kicker">{kicker}</span>}
+  {more && <a class="shead__more" href={more.href}>{more.label} →</a>}
+</div>

@@ -1,0 +1,15 @@
+---
+// Full-bleed 2.39:1 frame with letterbox bars, slate details and optional muted loop.
+interface Props { src: string; alt: string; video?: string; tag?: string; slate?: string[]; caption?: string; eager?: boolean; ratio?: string }
+const { src, alt, video, tag, slate = [], caption, eager = false, ratio = '2.39' } = Astro.props;
+---
+<figure class="cinema" style={`--ratio:${ratio}`}>
+  <div class="cinema-frame">
+    {video
+      ? <video class="cinema-media" src={video} poster={src} autoplay muted loop playsinline preload="metadata" aria-label={alt}></video>
+      : <img class="cinema-media" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
+    {tag && <span class="tag cinema-tag">{tag}</span>}
+    {slate.length > 0 && <div class="cinema-slate">{slate.map((s) => <span>{s}</span>)}</div>}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

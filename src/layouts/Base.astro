@@ -1,0 +1,49 @@
+---
+import '../styles/anamorphick.css';
+import '../styles/studio.css';
+import '../styles/brand.css';
+import '../styles/system.css';
+import type { Lang } from '../i18n/ui';
+import { altPath } from '../i18n/ui';
+interface Props { lang: Lang; title: string; description: string; image?: string; screening?: boolean; noindex?: boolean }
+const { lang, title, description, image = '/assets/frames/hero-narrow-alley.jpg', screening = false, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://anamorphick.com');
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
+const enPath = lang === 'en' ? path : altPath('ja', path);
+const jaPath = lang === 'ja' ? path : altPath('en', path);
+const ogImage = new URL(image, site).href;
+const shop = {
+  domain: import.meta.env.PUBLIC_SHOPIFY_STORE_DOMAIN ?? '',
+  token: import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN ?? '',
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />
+  <link rel="alternate" hreflang="ja" href={new URL(jaPath, site).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ANAMORPHICK" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script is:inline>(function(){try{var t=localStorage.getItem('anamorphick-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body class:list={[{ screening }, `lang-${lang}`]} data-lang={lang} data-shop-domain={shop.domain} data-shop-token={shop.token}>
+  <slot />
+</body>
+</html>

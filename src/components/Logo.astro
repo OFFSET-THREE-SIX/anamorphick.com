@@ -1,0 +1,11 @@
+---
+// Inline brand wordmark (traced from the ANAMORPHICK deck). Letters use
+// currentColor so it works on cream paper and black screening pages;
+// the middle A stays brand red.
+import wordmark from '../assets/brand/wordmark.svg?raw';
+import mark from '../assets/brand/mark.svg?raw';
+interface Props { variant?: 'wordmark' | 'mark'; class?: string }
+const { variant = 'wordmark', class: cls = '' } = Astro.props;
+const svg = variant === 'mark' ? mark : wordmark;
+---
+<span class={`logo logo-${variant} ${cls}`} set:html={svg} />

@@ -1,0 +1,13 @@
+---
+// Design system: the three ways to reach the studio.
+import { site } from '../../data/content';
+import { href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+---
+<div class="contact">
+  <div><span class="k">{L('Commissions', '制作のご依頼')}</span><a class="v" href={href(lang, '/studio#enquire')}>{L('Book a call →', '相談を予約 →')}</a></div>
+  <div><span class="k">{L('Rentals & darkroom', 'レンタル・暗室')}</span><a class="v" href={`mailto:${site.benchEmail}`}>{site.benchEmail}</a></div>
+  <div><span class="k">{L('Studio', 'スタジオ')}</span><span class="v">{L('Glebe Road, Arlington, VA', 'バージニア州アーリントン、グリーブ・ロード')}</span></div>
+</div>

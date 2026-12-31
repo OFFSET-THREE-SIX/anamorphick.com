@@ -1,0 +1,31 @@
+---
+import { ui, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; image?: string; interest?: string; title?: string; body?: string }
+const { lang, image = '/assets/frames/wreath-sky.jpg', interest, title, body } = Astro.props;
+const notConfigured = lang === 'ja' ? '登録はローンチ時に開始します。' : 'Sign-ups open at launch. Thank you for your patience.';
+const err = lang === 'ja' ? 'うまく送信できませんでした。もう一度お試しください。' : 'That didn’t go through. Please try again.';
+---
+<section class="news reveal" id="dispatch">
+  <div class="l">
+    <p class="eyebrow">{t(lang, ui.newsletter.eyebrow)}</p>
+    <h2 class="headline">{title ?? t(lang, ui.newsletter.title)}</h2>
+    <p>{body ?? t(lang, ui.newsletter.body)}</p>
+    <form class="js-subscribe" action="/api/subscribe" method="post" data-msg-off={notConfigured} data-msg-err={err}>
+      <div class="form">
+        <label class="sr" for={`email-${interest ?? 'all'}`}>{t(lang, ui.newsletter.placeholder)}</label>
+        <input id={`email-${interest ?? 'all'}`} type="email" name="email" required placeholder={t(lang, ui.newsletter.placeholder)} autocomplete="email" />
+        <button type="submit">{t(lang, ui.newsletter.button)}</button>
+      </div>
+      <fieldset class="interests">
+        <legend>{t(lang, ui.newsletter.interests)}</legend>
+        {(['films', 'prints', 'gear', 'studio'] as const).map((k) => (
+          <label><input type="checkbox" name="interests" value={k} checked={!interest || interest === k} /> {t(lang, ui.interests[k])}</label>
+        ))}
+      </fieldset>
+      <input type="hidden" name="lang" value={lang} />
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="ok" role="status" data-ok={t(lang, ui.newsletter.ok)}></p>
+    </form>
+  </div>
+  <div class="r"><img src={image} alt="" loading="lazy" decoding="async" /></div>
+</section>

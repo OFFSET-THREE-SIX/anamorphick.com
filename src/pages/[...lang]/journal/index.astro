@@ -1,0 +1,30 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import PostRow from '../../../components/PostRow.astro';
+import { ui, t, href } from '../../../i18n/ui';
+import { langPaths, getLang, fmtDate } from '../../../i18n/paths';
+import { posts } from '../../../data/content';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params);
+const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
+const [feature, ...rest] = posts.filter((p) => !p.draft);
+---
+<SiteShell lang={lang} active="journal" title={L('Journal · ANAMORPHICK', 'ジャーナル · ANAMORPHICK')} description={L('Notes on kit, colour and releases from the ANAMORPHICK studio.', '機材、カラー、公開についてのスタジオノート。')}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{t(lang, ui.nav.journal)}</p>
+    <h1 class="headline">{L('Field notes', '制作ノート')}</h1>
+  </section>
+  <section class="wrap section">
+    <div class="journal-grid">
+      <a class="jfeature" href={href(lang, `/journal/${feature.slug}`)}>
+        <figure><img class="ph" src={feature.image} alt="" /></figure>
+        <p class="cat">{t(lang, feature.cat)}</p>
+        <h2 class="headline">{t(lang, feature.title)}</h2>
+        <p class="deck">{t(lang, feature.deck)}</p>
+        <span class="byline">{fmtDate(lang, feature.date)}</span>
+      </a>
+      <div class="jlist">{rest.map((p) => <PostRow post={p} lang={lang} />)}</div>
+    </div>
+  </section>
+</SiteShell>
