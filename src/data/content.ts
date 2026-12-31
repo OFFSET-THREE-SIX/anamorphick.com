@@ -131,14 +131,12 @@ export const work: Work[] = [
   },
 ];
 
-// The studio offer, in Noah's terms (2026-12-15). One flat fee, one sprint.
+// The studio offer (2026-12-15). Film pricing is NOT public: Noah has not set it (2026-12-30). Never show a film price.
 export const offer = {
-  price: 10000,
-  priceLabel: '$10,000',
   name: { en: 'The Sprint', ja: 'スプリント' } as L,
   summary: {
-    en: 'One flat fee for a shoot from start to finish. Fifteen days from shoot to post to delivery.',
-    ja: '撮影から納品まで、一律料金。撮影・ポスト・納品まで15日間。',
+    en: 'A shoot from start to finish. Fifteen days from shoot to post to delivery.',
+    ja: '撮影から納品まで。撮影・ポスト・納品まで15日間。',
   } as L,
   deliverables: [
     { n: '3', en: 'Shorts', ja: 'ショート', len: { en: '90 sec each', ja: '各90秒' } },
@@ -151,8 +149,8 @@ export const offer = {
     { en: 'Full cinema kit owned by the studio. No rental line items', ja: '機材はすべてスタジオ所有。レンタル費の計上なし' },
   ] as L[],
   gearNote: {
-    en: 'Rented, this kit would cost you about $10,000 a day. We own it, so it is in the fee.',
-    ja: '同等の機材をレンタルすると1日約1万ドル。すべて自社所有のため、料金に含まれています。',
+    en: 'We own the kit, so there are no equipment line items.',
+    ja: '機材はすべて自社所有のため、機材費の計上はありません。',
   } as L,
 };
 
@@ -460,9 +458,7 @@ export const businesses: { key: string; kicker: L; title: L; body: L; priceFrom?
     key: 'production',
     kicker: { en: 'Production', ja: '制作' },
     title: { en: 'Films made to order', ja: '受注制作の映像' },
-    body: { en: 'Shot on medium format. One flat fee, fifteen days from shoot to delivery: three shorts, one medium, one long, with our own score.', ja: '一律料金。撮影から納品まで15日間。ショート3本、ミディアム1本、ロング1本、オリジナル音楽付き。' },
-    priceFrom: '$10,000',
-    priceUnit: { en: 'flat', ja: '一律' },
+    body: { en: 'Shot on medium format. Fifteen days from shoot to delivery: three shorts, one medium, one long, with our own score.', ja: '撮影から納品まで15日間。ショート3本、ミディアム1本、ロング1本、オリジナル音楽付き。' },
     cta: { en: 'Book a call', ja: '相談を予約' },
     href: '/studio#enquire',
   },
@@ -498,7 +494,7 @@ export const businesses: { key: string; kicker: L; title: L; body: L; priceFrom?
 export const faqs: { q: L; a: L; group: 'production' | 'rentals' | 'general' }[] = [
   {
     group: 'production',
-    q: { en: 'What does the $10,000 cover?', ja: '1万ドルには何が含まれますか？' },
+    q: { en: 'What does a sprint cover?', ja: 'スプリントには何が含まれますか？' },
     a: { en: 'The whole job: shoot, edit, colour, original music and delivery of three 90-second shorts, one 4:30 medium and one 15-minute long film. The studio owns its kit, so there are no equipment line items.', ja: '撮影、編集、カラー、オリジナル音楽、そして90秒のショート3本、4分30秒のミディアム1本、15分のロング1本の納品まで。機材はスタジオ所有のため、機材費の計上はありません。' },
   },
   {

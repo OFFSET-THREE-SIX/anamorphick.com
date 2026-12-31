@@ -10,8 +10,7 @@ const L = (en: string, ja: string) => (lang === 'ja' ? ja : en);
   <div class="deckhead"><Logo class="offer-wm" /><span>{L('See more', 'See more')} · <span class="r">{t(lang, offer.name)}</span></span></div>
   <div class="offer-grid">
     <div class="offer-price">
-      <span class="offer-eyebrow">{L('Flat fee · shoot to delivery', '一律料金 · 撮影から納品まで')}</span>
-      <span class="offer-num">{offer.priceLabel}</span>
+      <span class="offer-eyebrow">{L('Shoot to delivery', '撮影から納品まで')}</span>
       <span class="offer-days"><b>15</b> {L('day sprint', '日間スプリント')}</span>
       <p>{t(lang, offer.summary)}</p>
     </div>

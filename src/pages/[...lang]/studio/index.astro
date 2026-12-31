@@ -19,11 +19,11 @@ const steps = [
   [L('Deliver', '納品'), L('Three 90-second shorts, one 4:30 medium, one 15-minute long. Inside fifteen days of the shoot starting.', '90秒のショート3本、4分30秒のミディアム1本、15分のロング1本。撮影開始から15日以内に。')],
 ];
 ---
-<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('A $10,000 flat-fee shoot, start to finish: a 15-day sprint delivering three 90-sec shorts, a 4:30 medium and a 15-min long, with original music. Washington & Virginia.', '一律1万ドル、15日間のスプリントでショート3本・ミディアム1本・ロング1本を納品。オリジナル音楽付き。')}>
+<SiteShell lang={lang} active="studio" title={L('Studio — Commissions · ANAMORPHICK', 'スタジオ — 依頼制作 · ANAMORPHICK')} description={L('A shoot from start to finish: a 15-day sprint delivering three 90-sec shorts, a 4:30 medium and a 15-min long, with original music. Washington & Virginia.', '15日間のスプリントでショート3本・ミディアム1本・ロング1本を納品。オリジナル音楽付き。')}>
   <section class="page-hero wrap">
     <p class="eyebrow">{t(lang, ui.nav.studio)}</p>
     <h1 class="headline">{L('Work that looks like cinema', '映画のように見える仕事')}</h1>
-    <p class="lede">{L('We make films for brands, places and hospitality: a hotel bar at golden hour, a shop window in December, a neighbourhood that wants to be visited. One flat fee of $10,000 covers the shoot from start to finish, in a fifteen-day sprint, in English or Japanese.', 'ブランド、街、ホスピタリティのために映像と写真をつくります。夕暮れのホテルのバー、12月のショーウィンドウ、訪れたくなる街。撮影から納品まで一律1万ドル、15日間のスプリントで。日本語・英語対応。')}</p>
+    <p class="lede">{L('We make films for brands, places and hospitality: a hotel bar at golden hour, a shop window in December, a neighbourhood that wants to be visited. We take the shoot from start to finish in a fifteen-day sprint, in English or Japanese.', 'ブランド、街、ホスピタリティのために映像と写真をつくります。夕暮れのホテルのバー、12月のショーウィンドウ、訪れたくなる街。撮影から納品まで、15日間のスプリントで。日本語・英語対応。')}</p>
   </section>
   <div class="wrap section tight"><Cinema src="/assets/frames/m-street.jpg" alt="" slate={["ANAMORPHICK", L("M Street · Georgetown", "Mストリート · ジョージタウン")]} /></div>
 
@@ -48,7 +48,7 @@ const steps = [
     <ModHead title={t(lang, ui.commission)} kicker={L('Replies within two working days', '2営業日以内にご返信')} />
     <div class="enquire-grid">
       <div class="enquire-note">
-        <p>{L('Tell us what you are making and roughly when. The fee is flat, so no budget range needed. A short answer is fine; we will ask the rest on a call.', '何をつくりたいか、だいたいの時期を教えてください。料金は一律なので予算の目安は不要です。短くて構いません。詳しくは打ち合わせで伺います。')}</p>
+        <p>{L('Tell us what you are making and roughly when. A short answer is fine; we will ask the rest on a call.', '何をつくりたいか、だいたいの時期を教えてください。短くて構いません。詳しくは打ち合わせで伺います。')}</p>
         <p class="small">{L('Licensing a film or a single frame? Choose “Licensing” and name the piece.', '作品や写真のライセンスをご希望の場合は「ライセンス」を選び、作品名をお書きください。')}</p>
       </div>
       <EnquiryForm lang={lang} />
