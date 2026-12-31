@@ -146,11 +146,10 @@ export const offer = {
   includes: [
     { en: 'Original music. We write, choose and mix our own', ja: 'オリジナル音楽。自社で作曲・選曲・ミックス' },
     { en: 'Colour graded by instinct, the image, and the style we agree on', ja: '直感と映像、合意したスタイルに基づくカラーグレーディング' },
-    { en: 'Full cinema kit owned by the studio. No rental line items', ja: '機材はすべてスタジオ所有。レンタル費の計上なし' },
   ] as L[],
   gearNote: {
-    en: 'We own the kit, so there are no equipment line items.',
-    ja: '機材はすべて自社所有のため、機材費の計上はありません。',
+    en: 'Full cinema kit owned by the studio.',
+    ja: '機材はすべてスタジオ所有。',
   } as L,
 };
 
@@ -492,11 +491,6 @@ export const businesses: { key: string; kicker: L; title: L; body: L; priceFrom?
 ];
 
 export const faqs: { q: L; a: L; group: 'production' | 'rentals' | 'general' }[] = [
-  {
-    group: 'production',
-    q: { en: 'What does a sprint cover?', ja: 'スプリントには何が含まれますか？' },
-    a: { en: 'The whole job: shoot, edit, colour, original music and delivery of three 90-second shorts, one 4:30 medium and one 15-minute long film. The studio owns its kit, so there are no equipment line items.', ja: '撮影、編集、カラー、オリジナル音楽、そして90秒のショート3本、4分30秒のミディアム1本、15分のロング1本の納品まで。機材はスタジオ所有のため、機材費の計上はありません。' },
-  },
   {
     group: 'production',
     q: { en: 'How long does it take?', ja: '期間はどのくらいですか？' },

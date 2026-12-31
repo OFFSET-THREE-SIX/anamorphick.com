@@ -7,9 +7,6 @@ const e = ui.enquiry;
 const types = lang === 'ja'
   ? ['ブランドフィルム', 'シリーズ・SNS', 'スチル・カラー', 'ライセンス', 'その他']
   : ['Brand film', 'Series & social', 'Stills & colour', 'Licensing a film or frame', 'Something else'];
-const budgets = lang === 'ja'
-  ? ['未定', '$5,000未満', '$5,000〜15,000', '$15,000〜40,000', '$40,000以上']
-  : ['Not sure yet', 'Under $5k', '$5k–15k', '$15k–40k', '$40k+'];
 const err = lang === 'ja' ? `送信できませんでした。${site.email} まで直接ご連絡ください。` : `That didn’t send. Please email ${site.email} directly.`;
 ---
 <form class="enquiry js-enquiry" action="/api/enquiry" method="post" data-msg-err={err}>
