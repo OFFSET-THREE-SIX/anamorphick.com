@@ -22,7 +22,6 @@ const err = lang === 'ja' ? `送信できませんでした。${site.email} ま�
     <label>{t(lang, e.type)}<select name="type">{types.map((x) => <option>{x}</option>)}</select></label>
   </div>
   <div class="row2">
-    <label>{t(lang, e.budget)}<select name="budget">{budgets.map((x) => <option>{x}</option>)}</select></label>
     <label>{t(lang, e.date)}<input name="date" placeholder={lang === 'ja' ? '例：2027年3月' : 'e.g. March 2027'} /></label>
   </div>
   <label>{t(lang, e.brief)}<textarea name="brief" rows="6" required></textarea></label>
